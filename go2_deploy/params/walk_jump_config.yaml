@@ -1,0 +1,54 @@
+# 行走中弹跳（Isaac Gym go2_jump，47×10 stacked，FL/FR/RL/RR）
+# 对齐 My_unitree_go2_gym/deploy_mujoco_viewer/sim2sim_GO2_jump_viewer.py
+# 观测与 trot 同结构，cycle_time=1.5，默认后腿更高
+policy_name: "walk_jump.pt"
+use_genesis: False
+dt: 0.02
+stand_kp: 20.0
+stand_kd: 0.5
+ctrl_kp: 20.0
+ctrl_kd: 0.5
+action_scale: 0.25
+lin_vel_scale: 2.0
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+euler_scale: 1.0
+cmd_lin_x_scale: 1.0
+cmd_lin_y_scale: 1.0
+cmd_ang_z_scale: 1.0
+clip_observations: 100.0
+clip_actions: 100.0
+frame_stack: 10
+num_single_obs: 47
+startup_steps: 15
+cycle_time: 1.5
+# Unitree FR,FL,RR,RL ← Isaac [0.1,0.8,-1.5, -0.1,0.8,-1.5, 0.1,1.0,-1.5, -0.1,1.0,-1.5]
+stand_pos: [
+    -0.1,
+    0.8,
+    -1.5,
+    0.1,
+    0.8,
+    -1.5,
+    -0.1,
+    1.0,
+    -1.5,
+    0.1,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

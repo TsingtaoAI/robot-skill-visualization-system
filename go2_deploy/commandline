@@ -1,0 +1,242 @@
+# go2_deploy 入口 + 运行后按键
+# 仿真必须先点 MuJoCo 窗口再按键。Space 是暂停，不是 START。
+# 网口名先 ifconfig 确认，真机示例用 eth0
+
+cd /home/dell/genesis/go2_deploy
+
+# ==================== 仿真：所有入口共用开机 ====================
+# Enter          START（点按，勿长按；随后阻尼趴下是正常的）
+# 按住 Q 再点 Z  Sit
+# 按住 Q 再点 X  Stand
+# 按住 Q 再点 C  Ctrl（切入策略）
+# 按住 Q 再点 V  Stop → 软阻尼
+# 按住 Q 再点 B  僵硬锁当前关节（仿真；真机 L1+B）
+# WASD           前进/后退/左右
+# J / L          转向
+# 1 / 2          切步态（仅 wtw / nav；不要按着 Q）
+# G              手柄 X：wtw 抬头（俯仰 +）；nav 换预设
+# V（不要按 Q）  手柄 Y：wtw 低头（俯仰 −）。Q+V 仍是急停
+# 只点 C（不要按 Q）= 手柄 A：提前收回 / 手动跳 / 再翻一次 / jump 再跳
+#
+# 顺序：Enter → Q+Z → Q+X → Q+C → 下面各入口自己的键
+
+# -------- 仿真命令 --------
+# wtw  Walk These Ways。Ctrl 后：
+#   WASD = vx/vy（前/后/左/右），J/L = wz（第三维，转向）
+#   只按 J 或 L、不按 WASD = 原地自转（不要用 turn；turn 是绕圈走）
+#   1 / 2 切 4 种步态（不要按 Q）：0 对角小跑(默认) / 1 四足同相 / 2 同侧溜蹄 / 3 前后跳跃
+#   俯仰 pitch∈[-0.3,0.3]：不按 Q 时 G=抬头(X)，V=低头(Y)；Q+V 仍是急停
+#   方向键：左/右 步态周期[0.3,0.6]，上/下 机身高度[0.2,0.34]
+bash run_sim.sh wtw
+bash run_sim.sh nav              # 导航。Ctrl 后终点=朝向往前 2.5m；B 开始/停；G 换预设；方向键推终点 0.5m；WASD 手动
+bash run_sim.sh handstand        # 后腿倒立。Ctrl 后约 1.5s 起来后一直维持；提前收回：只点 C（不要按 Q）
+bash run_sim.sh legstand         # 前腿倒立（只维持）。Ctrl 后约 1.5s 起来；WASD/JL 小指令
+bash run_sim.sh legstand_timed   # 定时前腿倒立。起来后 hold_s 秒（默认 10）策略自己收回；A 提前收回
+bash run_sim.sh handstand_timed  # 定时后腿倒立（v4）。起来后 hold_s 秒（默认 10）策略自己收回；A 提前收回。不覆盖旧 handstand
+# turn  绕圈走（原子，只传时间）。平坦地面。自动 vx=0.3 / wz=0.6，半径约 0.5m
+#   默认 duration_s=6 ≈ 半圈；整圈大约 12s。不是原地自转
+bash run_sim.sh turn
+
+# -------- 新导入（My_unitree_go2_gym） --------
+# 共同：平坦地面；Enter → Q+Z → Q+X → Q+C
+#
+# trot        默认移动 + 转弯。三个速度：WASD = vx/vy，JL = wz
+#             Ctrl 后约 0.5s 原地热身，然后走/转；松键原地踏步。agent 默认 walk 也落到这条
+#
+# walk_jump   默认兔子跳（跳着走，不是立定跳）。三个速度：vx 前后 / vy 左右 / wz 转向
+#             触发往前/后/左/右跳时用这条；不按键则原地弹着走
+#
+# spring_jump 立定往前跳一次（原子，无参数）
+#             必须 Q+X 完全站直后再 Q+C（Stand 用 kp=60）。Ctrl 后腿会略软（切到 kp=20）
+#             约 0.5s 零动作，约 1.1s 自动跳一次。不要立刻再点 C；热身后只点 C 可手动再跳
+#
+# -------- 新导入（Go2-Locomotion-Hackathon） --------
+# 共同：平坦地面；Enter → Q+Z → Q+X → Q+C
+#
+# run         奔跑（等 W 再跑）
+#             scene_flat.xml（膝 ±45.43，和转圈/后空翻同一套）。Ctrl 后站住
+#             按住 W 从 last_actions=0 起跑；满杆约 2.5 m/s；松开 W 策略减速再站
+#
+bash run_sim.sh trot             # 默认走路/转弯。WASD + JL
+bash run_sim.sh walk_jump        # 默认兔子跳。三参数 vx/vy/wz；有方位的跳用这条
+bash run_sim.sh spring_jump      # 原子：立定前跳一次，无参数
+# hop         原地连续蹦（原子，可传 duration_s，默认 3s，摇杆无效）。蹦两下且不给方位时用这条。只点 C 重来
+#
+bash run_sim.sh run              # 弃用；奔跑用 run_250
+bash run_sim.sh run_250          # 奔跑。参数：duration_s、vx（默认 1.2，满杆约 2.5）；跑起来后 A/D、JL = vy/wz
+bash run_sim.sh hop              # 原子：原地连续蹦，agent 默认 3s
+
+# -------- agent 多技能总入口（仿真；JSON 指令 + 官方 Stand 过渡）--------
+# 详见 使用说明.md 。语音：FunASR 听写（电脑麦，不是 MuJoCo）→ Cursor 发 JSON。
+# 真机：bash run_real.sh agent <网口> ；听写 bash scripts/listen_voice_real.sh <网口>
+# 真机必须用机器狗自身麦克风，不要继续用电脑麦。急停 L1+Y。
+# 排除 / 弃用：run、handstand、legstand、nav、ts、simple_rl、backflip、backflip_double、jump、jump_high
+# （可用定时倒立：legstand_timed / handstand_timed）
+# 开机：Enter → Q+Z → Q+X → Q+C ；急停 Q+V
+# 发令示例：
+#   bash scripts/send_agent_cmd.sh '{"skill":"trot","duration_s":2.0,"vx":0.4}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"run_250","duration_s":1.0,"vx":1.2}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"walk_jump","duration_s":2.0,"vx":0.4}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"trot","vx":0.4,"wz":0.6,"duration_s":6.0}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"trot","wz":0.6,"duration_s":2.0}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"hop"}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"legstand_timed","duration_s":10}'
+#   bash scripts/send_agent_cmd.sh '{"skill":"handstand_timed","duration_s":10}'
+bash run_sim.sh agent
+
+# ==================== 真机手柄 ====================
+# 宇树无线手柄。仿真键盘 ↔ 手柄见 KEYBOARD.md。
+# 每个动作先走完共用开机，再按该动作自己的键。一次只跑一个入口。
+#
+# -------- 所有入口共用开机（必须按这个顺序） --------
+# START          启动控制线程（点按；随后阻尼趴下是正常的）
+# L1 + R1        Sit
+# L1 + R2        Stand（站稳后再 Ctrl）
+# L1 + A         Ctrl（切入当前这个策略）
+# L1 + Y         Stop → 软阻尼（按住 L1 再按 Y；松手后仍保持阻尼）
+# L1 + B         僵硬锁当前关节（钉住触发瞬间的 q，固定 kp=60/kd=5；松手后仍锁定）
+#                解锁继续：再走 L1+R1 Sit …
+# 左摇杆         前进/后退（前后）+ 左右平移（左右）
+# 右摇杆左右     转向
+#
+# 顺序：START → L1+R1 → L1+R2（站稳）→ L1+A → 该动作自己的键
+# 牵引绳 / 空旷场地。乱动：L1+Y 软停，或 L1+B 锁死。换动作：急停 → 停进程 → 再 run_real.sh 另一个
+
+# -------- 真机命令（每个动作：开机后手柄怎么按） --------
+ifconfig
+
+# wtw  走路（Walk These Ways，可切步态、可调俯仰；原地自转用这条的 wz）
+#   Ctrl 后：左摇杆 vx/vy、右摇杆 wz。只推右摇杆、不推左摇杆 = 原地自转
+#   不按 L1：R1 / R2 切步态（4 种：对角小跑 / 四足同相 / 同侧 / 前后）
+#   方向键：左/右 调步态周期，上/下 调机身高度
+#   不按 L1：按住 A/B 调足隙，按住 X/Y 调俯仰（调俯仰时不要按 L1，否则 L1+Y 会急停）
+bash run_real.sh wtw eth0
+
+# nav  导航（行走仍是 wtw；真机自动关掉 yaml 静态墙，用 utlidar + sport 里程计）
+#   Ctrl 后自动终点 = 当前朝向往前 2.5m（与仿真相同）。不按 L1：
+#     X        循环预设终点并重建地图
+#     B        开始 / 停止沿路径走
+#     方向键    机体系轻推终点 0.5m（会停导航并重建地图）
+#   左/右摇杆超出死区 = 手动覆盖（同时停自动导航）
+#   注意：nav 覆盖了 wtw 的 GetInput，R1/R2 不会切步态
+bash run_real.sh nav enp2s0
+
+# handstand  后腿倒立（起来后一直维持；不自动收回）
+#   Ctrl 后约 1.5s 热身再倒立。左摇杆前后 / 右摇杆可给小指令
+#   不按 L1 点 A：脚本收回（趴下 → 低四足 → 站姿）。急停仍是 L1+Y
+bash run_real.sh handstand enp2s0
+
+# legstand  前腿倒立（只起来、只维持；没有脚本收回）
+#   Ctrl 后约 1.5s 热身再倒立。左摇杆前后 / 右摇杆可给小指令
+#   A 无收回功能。下来用 L1+Y 急停，或停进程
+bash run_real.sh legstand enp2s0
+
+# legstand_timed  定时前腿倒立（hold_s 秒后策略收回；不覆盖旧 legstand）
+#   Ctrl 后约 1.5s 热身 → 起来 → 默认 10s 倒立 → 策略收回
+#   不按 L1 点 A：提前收回。急停仍是 L1+Y
+bash run_real.sh legstand_timed enp2s0
+
+# handstand_timed  定时后腿倒立（v4；hold_s 秒后策略收回；不覆盖旧 handstand）
+#   Ctrl 后约 1.5s 热身 → 起来 → 默认 10s 倒立 → 策略收回
+#   不按 L1 点 A：提前收回。急停仍是 L1+Y。真机未验证
+bash run_real.sh handstand_timed enp2s0
+
+# turn  绕圈走（原子，只传时间；默认 6s ≈ 半圈）。不是原地自转
+#   Ctrl 后自动绕圈（vx=0.3, wz=0.6，半径约 0.5m）
+#   摇杆超出死区则覆盖成手动走/转；松杆回到自动绕圈
+#   停：L1+Y
+bash run_real.sh turn enp2s0
+
+# trot  默认小跑步走 + 转弯（三个速度：左摇杆 vx/vy，右摇杆 wz）
+#   Ctrl 后约 0.5s 原地热身，然后走/转。松杆则原地踏步。无切步态键
+bash run_real.sh trot enp2s0
+
+# walk_jump  默认兔子跳（跳走）。三参数 vx/vy/wz；有前后左右方位时用
+#   Ctrl 后约 0.5s 热身；不推摇杆则原地弹着走
+bash run_real.sh walk_jump enp2s0
+
+# spring_jump  立定往前跳一次（原子，无参数；蹲下后向前跳约 0.8–1.2m）
+#   必须 L1+R2 完全站直后再 L1+A（Stand 用 kp=60；Ctrl 后腿会略软，切到 kp=20）
+#   Ctrl 后约 0.5s 零动作，约 1.1s 自动跳。真机按 |τ|≤25 限矩
+#   热身后再点 A（不按 L1）可手动再跳。不要刚 Ctrl 完立刻点 A
+bash run_real.sh spring_jump enp2s0
+
+# run  奔跑（等左摇杆向前再跑；旧权重）
+#   Ctrl 后站住等。左摇杆向前超出死区才起跑；满杆约 2.5 m/s
+#   跑起来后：左摇杆左右平移、右摇杆转向（vy±0.3, wz±0.5）
+#   松开前进：策略减速再站，不要立刻锁站立。急停 L1+Y
+bash run_real.sh run eth0
+
+# run_250  奔跑（有参数：duration_s、vx 默认 1.2；满杆约 2.5 m/s；vy/wz 上限 0.5/1.0）
+#   同 run：Ctrl 后站住，左摇杆向前才跑
+#   跑起来后左摇杆左右 / 右摇杆转。松杆策略减速再站
+bash run_real.sh run_250 enp2s0
+
+# hop  原地连续蹦（原子，可传 duration_s，默认 3s；蹦两下且不给方位时用。不覆盖 jump）
+#   Ctrl 后立刻小跳。摇杆无效
+#   不按 L1 点 A：重来一轮
+bash run_real.sh hop enp2s0
+
+# agent  多技能（语音/自然语言；必须用狗麦）
+#   先把网和 wtw 开机跑通。不要同时开仿真。
+#   手柄：START → L1+R1 Sit → L1+R2 Stand → L1+A Ctrl；急停 L1+Y
+#   另一终端：bash scripts/listen_voice_real.sh enp2s0
+#   详见 使用说明.md 第 3 节
+bash run_real.sh agent enp2s0
+
+# 等价：cd /home/dell/genesis/go2_deploy/build && ./go2_deploy wtw eth0
+# 新入口同理：./go2_deploy trot | walk_jump | spring_jump | run | jump
+
+# ==================== 仿真测试：agent JSON 指令（Cursor/终端演示）====================
+# 详细流程见：使用说明.md
+# 目的：自然语言 → Cursor 封装 JSON → 终端发送 → 验证各技能
+# 排除 / 弃用：run / handstand / legstand / nav / ts / simple_rl / backflip / backflip_double / jump / jump_high
+# 急停：按住 Q 再点 V（软阻尼）
+#
+# -------- 终端 A：启动入口 --------
+cd /home/dell/genesis/go2_deploy
+bash run_sim.sh agent
+# MuJoCo 焦点：Enter → Q+Z Sit → Q+X Stand → Q+C Ctrl（官方站立空闲）
+#
+# -------- 终端 B：按技能发 JSON（等上一条结束再发下一条更稳）--------
+cd /home/dell/genesis/go2_deploy
+
+# 1  trot 默认走约 1m（walk 别名也落到 trot）
+bash scripts/send_agent_cmd.sh '{"skill":"trot","dx":1.0,"vx":0.4}'
+
+# 2  wtw 抬头 / 点头（不传 vx 则原地）
+bash scripts/send_agent_cmd.sh '{"skill":"wtw","pitch":0.3,"duration_s":2.0}'
+bash scripts/send_agent_cmd.sh '{"skill":"wtw","nod":true,"nod_count":2}'
+
+# 3  walk_jump 兔子跳（vx 前后 / vy 左右 / wz 转向）
+bash scripts/send_agent_cmd.sh '{"skill":"walk_jump","vx":0.4,"duration_s":2.0}'
+bash scripts/send_agent_cmd.sh '{"skill":"walk_jump","vy":0.4,"duration_s":2.0}'
+
+# 4  绕圈走：默认走路 + vx + wz（不要发 turn）
+bash scripts/send_agent_cmd.sh '{"skill":"trot","vx":0.4,"wz":0.6,"duration_s":6.0}'
+#    原地自转：默认走路只给 wz
+bash scripts/send_agent_cmd.sh '{"skill":"trot","wz":0.6,"duration_s":2.0}'
+
+# 5  spring_jump 立定前跳一次（无参数）
+bash scripts/send_agent_cmd.sh '{"skill":"spring_jump"}'
+
+# 6  run_250（往前跑约 1 秒）
+bash scripts/send_agent_cmd.sh '{"skill":"run_250","duration_s":1.0,"vx":1.2}'
+
+# 7  hop 原地连续蹦（可传 duration_s，默认 3s；蹦两下且不给方位）
+bash scripts/send_agent_cmd.sh '{"skill":"hop"}'
+bash scripts/send_agent_cmd.sh '{"skill":"hop","duration_s":5.0}'
+
+# 8  legstand_timed 定时前腿倒立（duration_s=倒立维持秒，默认 10；到时策略收回）
+bash scripts/send_agent_cmd.sh '{"skill":"legstand_timed"}'
+bash scripts/send_agent_cmd.sh '{"skill":"legstand_timed","duration_s":8}'
+
+# 9  handstand_timed 定时后腿倒立 v4（duration_s=倒立维持秒，默认 10；到时策略收回）
+bash scripts/send_agent_cmd.sh '{"skill":"handstand_timed"}'
+bash scripts/send_agent_cmd.sh '{"skill":"handstand_timed","duration_s":8}'
+
+# 序列示例：先 trot 1m 再 hop
+# bash scripts/send_agent_cmd.sh '{"mode":"sequence","steps":[{"skill":"trot","dx":1.0},{"skill":"hop"}]}'
+#
+# 回执：cat /tmp/go2_agent_result.jsonl
+# 清空：: > /tmp/go2_agent_cmd.jsonl

@@ -1,0 +1,29 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "action": "初稿生成",
+      "issues": [
+        "模块内容偏薄：技能库与导航/遥控引导页",
+        "模块内容偏薄：帮助说明页"
+      ]
+    },
+    {
+      "round": 2,
+      "action": "按真实页面拆分引导页并扩写",
+      "issues": []
+    },
+    {
+      "round": 3,
+      "action": "去模板套话并强调交互客体边界",
+      "issues": []
+    },
+    {
+      "round": 4,
+      "action": "补足引导页与帮助页厚度并接入截图",
+      "issues": []
+    }
+  ],
+  "module_count": 8,
+  "remaining_issues": []
+}

@@ -1,0 +1,1733 @@
+{
+  "project_root": "/home/dell/genesis/newtest",
+  "selection_required": true,
+  "model_selection_required": false,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 5542,
+  "estimated_selected_pages": 111,
+  "estimated_all_candidate_lines": 33133,
+  "estimated_all_candidate_pages": 663,
+  "supplement_rule": "模型优先选择能体现软件核心功能和真实运行逻辑的源码；不足60页时再从其他相关源码中补充；候选源码仍不足时才生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "请用户确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "hub.py",
+      "selected": true,
+      "line_count": 418,
+      "material_line_count": 370,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "门户服务与演示启停 API，交互系统入口。"
+    },
+    {
+      "path": "frontend/index.html",
+      "selected": true,
+      "line_count": 120,
+      "material_line_count": 116,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "产品门户首页。"
+    },
+    {
+      "path": "frontend/skills.html",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 106,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "技能库引导页。"
+    },
+    {
+      "path": "frontend/nav.html",
+      "selected": true,
+      "line_count": 89,
+      "material_line_count": 84,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "导航演示引导页。"
+    },
+    {
+      "path": "frontend/play.html",
+      "selected": true,
+      "line_count": 92,
+      "material_line_count": 87,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "运动遥控引导页。"
+    },
+    {
+      "path": "frontend/help.html",
+      "selected": true,
+      "line_count": 98,
+      "material_line_count": 90,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "帮助说明页。"
+    },
+    {
+      "path": "frontend/css/app.css",
+      "selected": true,
+      "line_count": 608,
+      "material_line_count": 522,
+      "priority": 90,
+      "selection_tier": "core",
+      "evidence": "样式文件证据",
+      "model_reason": "门户产品样式。"
+    },
+    {
+      "path": "frontend/js/app.js",
+      "selected": true,
+      "line_count": 240,
+      "material_line_count": 224,
+      "priority": 80,
+      "selection_tier": "core",
+      "evidence": "普通源码文件",
+      "model_reason": "状态检测与启停前端逻辑。"
+    },
+    {
+      "path": "common/viser_hud.py",
+      "selected": true,
+      "line_count": 1021,
+      "material_line_count": 933,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "自研 R.S.V.I.S. HUD 与悬停底坞交互。"
+    },
+    {
+      "path": "common/viser_theme.py",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "三维窗主题注入。"
+    },
+    {
+      "path": "common/viser_hotkeys.py",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 45,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "快捷键注册封装。"
+    },
+    {
+      "path": "common/viser_status.py",
+      "selected": true,
+      "line_count": 94,
+      "material_line_count": 83,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "状态/日志面板。"
+    },
+    {
+      "path": "common/viser_camera.py",
+      "selected": true,
+      "line_count": 162,
+      "material_line_count": 136,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "相机跟随与视角交互。"
+    },
+    {
+      "path": "common/viser_robot.py",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 96,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "三维机器人视图展示封装。"
+    },
+    {
+      "path": "common/viser_lifecycle.py",
+      "selected": true,
+      "line_count": 89,
+      "material_line_count": 77,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "页面生命周期交互。"
+    },
+    {
+      "path": "skills/__init__.py",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 38,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "技能目录与展示元数据。"
+    },
+    {
+      "path": "skills/app.py",
+      "selected": true,
+      "line_count": 1060,
+      "material_line_count": 947,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "技能演示页交互编排（触发/复位/急停/相机）；底层策略力矩计算来自外部模块，不作为控制算法申报。"
+    },
+    {
+      "path": "nav/ui.py",
+      "selected": true,
+      "line_count": 884,
+      "material_line_count": 794,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "导航页自研 Viser 交互层（点地、底坞、Lidar 开关）。"
+    },
+    {
+      "path": "play/controls.py",
+      "selected": true,
+      "line_count": 637,
+      "material_line_count": 549,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "运动遥控交互（按住固定速、档位、相机代理）；底层行走策略非本系统申报客体。"
+    },
+    {
+      "path": "run.sh",
+      "selected": true,
+      "line_count": 70,
+      "material_line_count": 63,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "演示模块一键启动脚本。"
+    },
+    {
+      "path": "paths.py",
+      "selected": true,
+      "line_count": 83,
+      "material_line_count": 68,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "本包路径解析。"
+    },
+    {
+      "path": "bootstrap.py",
+      "selected": true,
+      "line_count": 21,
+      "material_line_count": 16,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "运行路径引导。"
+    },
+    {
+      "path": "common/import_utils.py",
+      "selected": true,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "本包导入工具。"
+    },
+    {
+      "path": "nav/app.py",
+      "selected": false,
+      "line_count": 481,
+      "material_line_count": 417,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "组装 Lidar/规划/go2_wtw 行走后端，属控制演示启动壳，不纳入交互层鉴别材料。"
+    },
+    {
+      "path": "play/app.py",
+      "selected": false,
+      "line_count": 148,
+      "material_line_count": 121,
+      "priority": 100,
+      "selection_tier": "core",
+      "evidence": "补充源码证据",
+      "model_reason": "对齐官方 go2_wtw Viser play 启动，属底层控制入口，不纳入。"
+    },
+    {
+      "path": "nav/load_nav.py",
+      "selected": false,
+      "line_count": 20,
+      "material_line_count": 15,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "加载 vendor 导航脚本，属底层控制衔接。"
+    },
+    {
+      "path": "nav/wtw_env.py",
+      "selected": false,
+      "line_count": 299,
+      "material_line_count": 261,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "注入障碍/Lidar 并创建 go2_wtw 环境，属底层仿真控制衔接，非申报交互客体。"
+    },
+    {
+      "path": "common/go2_meshes.py",
+      "selected": false,
+      "line_count": 143,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "机器人网格资源封装，非交互逻辑主体。"
+    },
+    {
+      "path": "legged_gym/utils/__init__.py",
+      "selected": false,
+      "line_count": 5,
+      "material_line_count": 5,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/constraint_manager.py",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 88,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/gs_utils.py",
+      "selected": false,
+      "line_count": 118,
+      "material_line_count": 92,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/helpers.py",
+      "selected": false,
+      "line_count": 371,
+      "material_line_count": 326,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/logger.py",
+      "selected": false,
+      "line_count": 301,
+      "material_line_count": 260,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/math_utils.py",
+      "selected": false,
+      "line_count": 198,
+      "material_line_count": 166,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/motion_loader.py",
+      "selected": false,
+      "line_count": 556,
+      "material_line_count": 481,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/task_registry.py",
+      "selected": false,
+      "line_count": 136,
+      "material_line_count": 119,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/terrain.py",
+      "selected": false,
+      "line_count": 282,
+      "material_line_count": 257,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/terrain_utils.py",
+      "selected": false,
+      "line_count": 1394,
+      "material_line_count": 1236,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/utils/viser_viewer.py",
+      "selected": false,
+      "line_count": 800,
+      "material_line_count": 671,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/utils/__init__.py",
+      "selected": false,
+      "line_count": 31,
+      "material_line_count": 30,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/utils/runner_registry.py",
+      "selected": false,
+      "line_count": 38,
+      "material_line_count": 25,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/utils/symmetry.py",
+      "selected": false,
+      "line_count": 394,
+      "material_line_count": 311,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/utils/symmetry_cts.py",
+      "selected": false,
+      "line_count": 521,
+      "material_line_count": 417,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/utils/utils.py",
+      "selected": false,
+      "line_count": 158,
+      "material_line_count": 137,
+      "priority": 60,
+      "selection_tier": "supplement",
+      "evidence": "通用能力文件证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "__init__.py",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 4,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "__main__.py",
+      "selected": false,
+      "line_count": 8,
+      "material_line_count": 5,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "assets/go2/go2_lab_cfg.py",
+      "selected": false,
+      "line_count": 26,
+      "material_line_count": 25,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "assets/go2_skill/1.py",
+      "selected": false,
+      "line_count": 3,
+      "material_line_count": 3,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "assets/plane_urdf/generate_checker.py",
+      "selected": false,
+      "line_count": 20,
+      "material_line_count": 17,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "common/__init__.py",
+      "selected": false,
+      "line_count": 23,
+      "material_line_count": 22,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "legged_gym/__init__.py",
+      "selected": false,
+      "line_count": 36,
+      "material_line_count": 33,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/__init__.py",
+      "selected": false,
+      "line_count": 126,
+      "material_line_count": 121,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/base_config.py",
+      "selected": false,
+      "line_count": 26,
+      "material_line_count": 24,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/base_task.py",
+      "selected": false,
+      "line_count": 100,
+      "material_line_count": 80,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/common_cfgs.py",
+      "selected": false,
+      "line_count": 342,
+      "material_line_count": 319,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot.py",
+      "selected": false,
+      "line_count": 887,
+      "material_line_count": 778,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_amp.py",
+      "selected": false,
+      "line_count": 135,
+      "material_line_count": 119,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_config.py",
+      "selected": false,
+      "line_count": 362,
+      "material_line_count": 339,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_cts.py",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 5,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_dreamwaq.py",
+      "selected": false,
+      "line_count": 148,
+      "material_line_count": 132,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_ee.py",
+      "selected": false,
+      "line_count": 122,
+      "material_line_count": 107,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_nav.py",
+      "selected": false,
+      "line_count": 677,
+      "material_line_count": 601,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_nav_config.py",
+      "selected": false,
+      "line_count": 334,
+      "material_line_count": 311,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_ts.py",
+      "selected": false,
+      "line_count": 128,
+      "material_line_count": 112,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/legged_robot_ts_depth.py",
+      "selected": false,
+      "line_count": 151,
+      "material_line_count": 136,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/base/template_cfgs.py",
+      "selected": false,
+      "line_count": 213,
+      "material_line_count": 177,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/bipedal_walker/bipedal_walker.py",
+      "selected": false,
+      "line_count": 65,
+      "material_line_count": 58,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/bipedal_walker/bipedal_walker_config.py",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 97,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/__init__.py",
+      "selected": false,
+      "line_count": 3,
+      "material_line_count": 2,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1.py",
+      "selected": false,
+      "line_count": 112,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1_config.py",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 53,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1_deepmimic/g1_deepmimic.py",
+      "selected": false,
+      "line_count": 328,
+      "material_line_count": 293,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1_deepmimic/g1_deepmimic_config.py",
+      "selected": false,
+      "line_count": 86,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1_motion_vis/g1_motion_vis.py",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 24,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/g1/g1_motion_vis/g1_motion_vis_config.py",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 12,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2.py",
+      "selected": false,
+      "line_count": 133,
+      "material_line_count": 120,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_cat/go2_cat.py",
+      "selected": false,
+      "line_count": 343,
+      "material_line_count": 292,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_cat/go2_cat_config.py",
+      "selected": false,
+      "line_count": 46,
+      "material_line_count": 41,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_config.py",
+      "selected": false,
+      "line_count": 71,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_cts/go2_cts.py",
+      "selected": false,
+      "line_count": 177,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_cts/go2_cts_config.py",
+      "selected": false,
+      "line_count": 60,
+      "material_line_count": 55,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_dreamwaq/go2_dreamwaq.py",
+      "selected": false,
+      "line_count": 169,
+      "material_line_count": 150,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_dreamwaq/go2_dreamwaq_config.py",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 62,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ee/go2_ee.py",
+      "selected": false,
+      "line_count": 165,
+      "material_line_count": 144,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ee/go2_ee_config.py",
+      "selected": false,
+      "line_count": 59,
+      "material_line_count": 54,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_nav/go2_nav.py",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 102,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_nav/go2_nav_config.py",
+      "selected": false,
+      "line_count": 109,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_sysid/go2_sysid.py",
+      "selected": false,
+      "line_count": 343,
+      "material_line_count": 316,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_sysid/go2_sysid_config.py",
+      "selected": false,
+      "line_count": 98,
+      "material_line_count": 84,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ts/go2_ts.py",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 156,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ts/go2_ts_config.py",
+      "selected": false,
+      "line_count": 69,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ts_depth/go2_ts_depth.py",
+      "selected": false,
+      "line_count": 281,
+      "material_line_count": 252,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_ts_depth/go2_ts_depth_config.py",
+      "selected": false,
+      "line_count": 206,
+      "material_line_count": 192,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_wtw/go2_wtw.py",
+      "selected": false,
+      "line_count": 494,
+      "material_line_count": 442,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/go2/go2_wtw/go2_wtw_config.py",
+      "selected": false,
+      "line_count": 102,
+      "material_line_count": 94,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1.py",
+      "selected": false,
+      "line_count": 293,
+      "material_line_count": 261,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_amp/k1_amp.py",
+      "selected": false,
+      "line_count": 359,
+      "material_line_count": 318,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_amp/k1_amp_config.py",
+      "selected": false,
+      "line_count": 133,
+      "material_line_count": 121,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_config.py",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 94,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_cts_amp/k1_cts_amp.py",
+      "selected": false,
+      "line_count": 407,
+      "material_line_count": 359,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_cts_amp/k1_cts_amp_config.py",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 52,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_deepmimic/k1_deepmimic.py",
+      "selected": false,
+      "line_count": 341,
+      "material_line_count": 306,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_deepmimic/k1_deepmimic_config.py",
+      "selected": false,
+      "line_count": 82,
+      "material_line_count": 75,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_motion_vis/k1_motion_vis.py",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 24,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/k1/k1_motion_vis/k1_motion_vis_config.py",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 12,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1pf/tron1pf.py",
+      "selected": false,
+      "line_count": 151,
+      "material_line_count": 135,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1pf/tron1pf_config.py",
+      "selected": false,
+      "line_count": 124,
+      "material_line_count": 115,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1pf/tron1pf_ee/tron1pf_ee.py",
+      "selected": false,
+      "line_count": 422,
+      "material_line_count": 380,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1pf/tron1pf_ee/tron1pf_ee_config.py",
+      "selected": false,
+      "line_count": 194,
+      "material_line_count": 183,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1sf/tron1sf.py",
+      "selected": false,
+      "line_count": 296,
+      "material_line_count": 265,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/envs/tron1sf/tron1sf_config.py",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 163,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/constraint/evaluate_violation_cat.py",
+      "selected": false,
+      "line_count": 52,
+      "material_line_count": 45,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/constraint/evaluate_violation_ts.py",
+      "selected": false,
+      "line_count": 55,
+      "material_line_count": 49,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/joystick.py",
+      "selected": false,
+      "line_count": 88,
+      "material_line_count": 81,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/play.py",
+      "selected": false,
+      "line_count": 314,
+      "material_line_count": 274,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/process_reference_motion.py",
+      "selected": false,
+      "line_count": 226,
+      "material_line_count": 198,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/sysid/run_go2_sysid.py",
+      "selected": false,
+      "line_count": 14,
+      "material_line_count": 12,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/scripts/train.py",
+      "selected": false,
+      "line_count": 38,
+      "material_line_count": 32,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/simulator/__init__.py",
+      "selected": false,
+      "line_count": 4,
+      "material_line_count": 4,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/simulator/genesis_simulator.py",
+      "selected": false,
+      "line_count": 1048,
+      "material_line_count": 952,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/simulator/isaacgym_simulator.py",
+      "selected": false,
+      "line_count": 1354,
+      "material_line_count": 1211,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/simulator/isaaclab_simulator.py",
+      "selected": false,
+      "line_count": 1279,
+      "material_line_count": 1128,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/simulator/simulator.py",
+      "selected": false,
+      "line_count": 758,
+      "material_line_count": 607,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/warp/warp_cam.py",
+      "selected": false,
+      "line_count": 226,
+      "material_line_count": 200,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "legged_gym/warp/warp_kernels/warp_camera_kernels.py",
+      "selected": false,
+      "line_count": 289,
+      "material_line_count": 274,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "nav/__init__.py",
+      "selected": false,
+      "line_count": 3,
+      "material_line_count": 2,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "play/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 1,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "非本批交互层鉴别材料。"
+    },
+    {
+      "path": "resources/robots/booster_robotics/K1/k1_lab_cfg.py",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 115,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "resources/robots/unitree_robotics/g1_description/g1_lab_cfg.py",
+      "selected": false,
+      "line_count": 128,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "resources/robots/unitree_robotics/go2/go2_lab_cfg.py",
+      "selected": false,
+      "line_count": 26,
+      "material_line_count": 25,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/__init__.py",
+      "selected": false,
+      "line_count": 29,
+      "material_line_count": 29,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/__init__.py",
+      "selected": false,
+      "line_count": 38,
+      "material_line_count": 37,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/base_algorithm.py",
+      "selected": false,
+      "line_count": 72,
+      "material_line_count": 55,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo.py",
+      "selected": false,
+      "line_count": 365,
+      "material_line_count": 315,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_amp.py",
+      "selected": false,
+      "line_count": 408,
+      "material_line_count": 361,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_cts.py",
+      "selected": false,
+      "line_count": 278,
+      "material_line_count": 243,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_cts_amp.py",
+      "selected": false,
+      "line_count": 488,
+      "material_line_count": 436,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_dreamwaq.py",
+      "selected": false,
+      "line_count": 236,
+      "material_line_count": 205,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_ee.py",
+      "selected": false,
+      "line_count": 175,
+      "material_line_count": 152,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_ts.py",
+      "selected": false,
+      "line_count": 255,
+      "material_line_count": 221,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/algorithms/ppo_ts_depth.py",
+      "selected": false,
+      "line_count": 213,
+      "material_line_count": 185,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/env/__init__.py",
+      "selected": false,
+      "line_count": 31,
+      "material_line_count": 30,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/env/vec_env.py",
+      "selected": false,
+      "line_count": 60,
+      "material_line_count": 58,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/__init__.py",
+      "selected": false,
+      "line_count": 49,
+      "material_line_count": 46,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic.py",
+      "selected": false,
+      "line_count": 182,
+      "material_line_count": 154,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_cts.py",
+      "selected": false,
+      "line_count": 200,
+      "material_line_count": 175,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_dreamwaq.py",
+      "selected": false,
+      "line_count": 175,
+      "material_line_count": 150,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_ee.py",
+      "selected": false,
+      "line_count": 142,
+      "material_line_count": 119,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_recurrent.py",
+      "selected": false,
+      "line_count": 152,
+      "material_line_count": 135,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_ts.py",
+      "selected": false,
+      "line_count": 199,
+      "material_line_count": 175,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/actor_critic_ts_depth.py",
+      "selected": false,
+      "line_count": 191,
+      "material_line_count": 164,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/amp_discriminator.py",
+      "selected": false,
+      "line_count": 75,
+      "material_line_count": 62,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/depth_history_encoder.py",
+      "selected": false,
+      "line_count": 138,
+      "material_line_count": 129,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/modules/vae.py",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 89,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/__init__.py",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 46,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/amp_runner.py",
+      "selected": false,
+      "line_count": 305,
+      "material_line_count": 269,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/cts_amp_runner.py",
+      "selected": false,
+      "line_count": 281,
+      "material_line_count": 252,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/cts_runner.py",
+      "selected": false,
+      "line_count": 210,
+      "material_line_count": 186,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/dreamwaq_runner.py",
+      "selected": false,
+      "line_count": 207,
+      "material_line_count": 184,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/ee_runner.py",
+      "selected": false,
+      "line_count": 210,
+      "material_line_count": 187,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/on_policy_runner.py",
+      "selected": false,
+      "line_count": 354,
+      "material_line_count": 314,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/ts_depth_runner.py",
+      "selected": false,
+      "line_count": 186,
+      "material_line_count": 161,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/runners/ts_runner.py",
+      "selected": false,
+      "line_count": 262,
+      "material_line_count": 234,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/__init__.py",
+      "selected": false,
+      "line_count": 9,
+      "material_line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/replay_buffer.py",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 40,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage.py",
+      "selected": false,
+      "line_count": 285,
+      "material_line_count": 249,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage_cts.py",
+      "selected": false,
+      "line_count": 184,
+      "material_line_count": 163,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage_dreamwaq.py",
+      "selected": false,
+      "line_count": 123,
+      "material_line_count": 109,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage_ee.py",
+      "selected": false,
+      "line_count": 154,
+      "material_line_count": 133,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage_ts.py",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 104,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    },
+    {
+      "path": "rsl_rl/storage/rollout_storage_ts_depth.py",
+      "selected": false,
+      "line_count": 199,
+      "material_line_count": 169,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方仿真/策略/资源或集成后端，底层机器人控制非本系统著作权客体，不抽取。"
+    }
+  ],
+  "model_notes": "仅抽取可视化演示交互层；明确排除 legged_gym/rsl_rl/vendor 及 go2_wtw 环境/官方 play/导航加载等底层控制衔接代码。预计约 111 页。",
+  "confirmation_note": "用户确认：仅交互层；排除底层机器人控制/仿真衔接；著作权人占位中国/##；截图复用 softcopyright/screenshots",
+  "confirmed_at": "2026-07-29T11:24:46+00:00"
+}

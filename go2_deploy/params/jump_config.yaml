@@ -1,0 +1,64 @@
+# 原地跳一次（jumptrue / go2_jump_20260820_151822 / model_299）
+# 旧 160106 已备份为 jump_20260819_160106.pt；失败 125023 仍是 jump_20260819_125023.pt
+# 45-dim：ang*0.25+grav+cmd*1.0+dof+vel*0.05+act，FR/FL/RR/RL，1 拍延迟
+# 训练：kp=20 kd=2.5，substeps=10，clip=100，cmd=(0,0,0)，跳一次后站稳，目标高度 0.60，腾空阈值 0.48
+# Q+C 立刻起跳，last_actions=0，q_des 钉住 20ms。策略管 8s；A（不按 Q）再跳。
+policy_name: "jump.pt"
+use_genesis: True
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 20.0
+ctrl_kd: 2.5
+tau_limit_hip: 23.7
+tau_limit_thigh: 23.7
+tau_limit_calf: 35.55
+action_scale: 0.25
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+cmd_obs_scale: 1.0
+cmd_lin_x_scale: 0.0
+cmd_lin_y_scale: 0.0
+cmd_ang_z_scale: 0.0
+clip_observations: 100.0
+clip_actions: 100.0
+action_rate_limit: 0.0
+num_obs: 45
+auto_cmd: True
+cmd_x: 0.0
+cmd_y: 0.0
+cmd_z: 0.0
+joystick_deadzone: 0.15
+startup_steps: 0
+episode_s: 8.0
+extra_s: 0.5
+# Genesis / Unitree order FR,FL,RR,RL
+stand_pos: [
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

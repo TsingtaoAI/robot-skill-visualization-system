@@ -1,0 +1,377 @@
+/* 配色对齐 newtest 门户首页 */
+
+:root {
+  --ink: #0f1c2e;
+  --ink-soft: #3d4f66;
+  --muted: #6b7c91;
+  --paper: #eef1f5;
+  --panel: #ffffff;
+  --line: #cfd8e3;
+  --accent: #1e4a8c;
+  --accent-deep: #163a6e;
+  --accent-soft: #d6e4f7;
+  --amber: #c47a12;
+  --amber-soft: #f7ead3;
+  --ok: #1f7a4d;
+  --down: #a33b3b;
+  --hero-wash: linear-gradient(160deg, #e4ebf5 0%, #eef1f5 48%, #e8edf4 100%);
+  --grid-line: rgba(30, 74, 140, 0.06);
+  --shadow: 0 10px 36px rgba(15, 28, 46, 0.08);
+  --radius: 4px;
+  --font: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --max: 880px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--hero-wash);
+  background-size: 48px 48px, 48px 48px, auto;
+  background-attachment: fixed;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent-deep);
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba(238, 241, 245, 0.9);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.topbar-side {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.brand-back {
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand-back:hover {
+  color: var(--accent-deep);
+}
+
+.hero {
+  padding: 2.75rem 0 1.5rem;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 0.65rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+.feature,
+#overview {
+  margin-bottom: 1.35rem;
+}
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-bottom: 3rem;
+}
+
+.feature-player,
+.stage-single .player {
+  aspect-ratio: 16 / 9;
+}
+
+.group-title {
+  margin: 0 0 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.group-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.35rem;
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+}
+
+.action-row + .action-row {
+  border-top: 1px solid var(--line);
+}
+
+.index {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.name-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.action-name {
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.tag {
+  flex: none;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  height: 2.15rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+}
+
+.btn-ghost {
+  width: auto;
+  padding: 0 0.95rem;
+  background: transparent;
+  color: var(--accent-deep);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.site-footer {
+  padding: 0 0 2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem 0 1.25rem;
+}
+
+.detail-head h1 {
+  margin-bottom: 0.25rem;
+}
+
+.detail-note {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.next-block {
+  padding: 1.35rem 0 3rem;
+}
+
+#next:empty {
+  padding-bottom: 3rem;
+}
+
+.next-row {
+  text-decoration: none;
+  color: inherit;
+}
+
+.next-row:hover {
+  background: var(--accent-soft);
+}
+
+.stage-single {
+  grid-template-columns: 1fr;
+}
+
+.clip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.clip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.clip-title {
+  font-weight: 600;
+}
+
+.clip-tag {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.player {
+  background: #0f1c2e;
+  aspect-ratio: 16 / 10;
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #0f1c2e;
+}
+
+.player-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #d6e4f7;
+  font-size: 0.92rem;
+}
+
+.missing {
+  padding: 3rem 0;
+}
+
+@media (max-width: 720px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .action-row {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-areas:
+      "idx name"
+      "idx btn";
+  }
+
+  .index {
+    grid-area: idx;
+  }
+
+  .name-line {
+    grid-area: name;
+  }
+
+  .btn {
+    grid-area: btn;
+    justify-self: end;
+  }
+
+  .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

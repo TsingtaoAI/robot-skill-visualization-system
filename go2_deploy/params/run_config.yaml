@@ -1,0 +1,65 @@
+# 奔跑（go2_run_20260819_102126 / model_8298，从 000402 长训）
+# 失败短微调 003356 已备份为 run_20260819_003356.pt
+# 高速 [1.0,2.5]，straight_prob=0.45，低速/急停各 8%。松 W 用策略减速，不要立刻锁站立。
+# 45-dim：ang*0.25+grav+cmd*1.0+dof+vel*0.05+act，FR/FL/RR/RL，1 拍延迟
+# 训练：kp=20 kd=2.5，substeps=10，clip_actions=100
+# 没按 W 不跑网络。按住 W 后 last_actions=0，q_des 钉住 20ms。松杆后线性把 cmd 收到 0 再站。
+policy_name: "run.pt"
+use_genesis: True
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 20.0
+ctrl_kd: 2.5
+tau_limit_hip: 23.7
+tau_limit_thigh: 23.7
+tau_limit_calf: 35.55
+action_scale: 0.25
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+cmd_obs_scale: 1.0
+cmd_lin_x_scale: 2.5
+cmd_lin_y_scale: 0.3
+cmd_ang_z_scale: 0.5
+cmd_x_min: 0.0
+decel_s: 2.0
+clip_observations: 100.0
+clip_actions: 100.0
+action_rate_limit: 0.0
+num_obs: 45
+auto_cmd: False
+cmd_x: 0.0
+cmd_y: 0.0
+cmd_z: 0.0
+joystick_deadzone: 0.15
+startup_steps: 0
+# Genesis / Unitree order FR,FL,RR,RL
+stand_pos: [
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

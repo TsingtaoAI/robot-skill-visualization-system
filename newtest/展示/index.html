@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>动作对照</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">动作对照</a>
+      <span class="topbar-side">
+        <span class="brand-sub">仿真 / 真机</span>
+        <a class="brand-back" href="/">返回系统</a>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">四足机器人</p>
+      <h1>动作对照</h1>
+      <p class="lead">先看仿真与真机的交替演示，再进入完整流程，或按动作查看对照。</p>
+    </section>
+
+    <section class="feature" aria-label="交替演示">
+      <h2 class="group-title">交替演示</h2>
+      <article class="clip">
+        <div class="clip-head">
+          <div class="clip-title">仿真真机交替演示</div>
+          <div class="clip-tag">仿真 / 真机</div>
+        </div>
+        <div class="player feature-player">
+          <video controls playsinline preload="metadata" src="整套动作（仿真+真机）.mp4"></video>
+        </div>
+      </article>
+    </section>
+
+    <section id="overview"></section>
+    <div class="catalog" id="catalog"></div>
+    <footer class="site-footer">仿真与真机文件夹名称若有差别，页面上仍使用同一动作名。</footer>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

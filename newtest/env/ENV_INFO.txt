@@ -1,0 +1,6 @@
+name: genesisEx
+python: 3.11.15
+torch: 2.12.0+cu126
+torch_cuda: 12.6
+platform: Linux-6.8.0-124-generic-x86_64-with-glibc2.35
+exported_from: dell-Precision-7920-Tower

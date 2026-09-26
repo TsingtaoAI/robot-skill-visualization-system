@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>语音仿真 — 机器人技能可视化演示交互系统</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">机器人技能可视化演示交互系统</span>
+        <span class="brand-ver">软件版本 V1.0</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/" data-nav="home">首页</a></li>
+          <li><a href="/skills.html" data-nav="skills">技能库</a></li>
+          <li><a href="/nav.html" data-nav="nav">导航演示</a></li>
+          <li><a href="/play.html" data-nav="play">运动遥控</a></li>
+          <li><a href="/showcase/" data-nav="showcase">动作对照</a></li>
+          <li><a href="/voice.html" data-nav="voice">语音仿真</a></li>
+          <li><a href="/help.html" data-nav="help">帮助说明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>语音仿真</h1>
+      <p>浏览器麦克风进入仿真。听写和动作编排沿用 go2_deploy，三维画面与技能演示相同，播报声音回到浏览器。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-row" style="margin-bottom:1.25rem">
+        <button type="button" class="btn btn-primary" data-launch-demo="voice">启动并打开</button>
+        <button type="button" class="btn btn-danger" data-stop-demo="voice" disabled>停止演示</button>
+        <span class="badge" data-status="voice">检测中</span>
+      </div>
+      <table class="keys-table">
+        <thead><tr><th>操作</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>按住「按住说话」</td><td>把麦克风声音送进仿真</td></tr>
+          <tr><td>松开</td><td>结束这句话，识别后下发动作并播报</td></tr>
+          <tr><td>仿真窗口 Enter → Q+Z → Q+X → Q+C</td><td>让狗进入等待指令</td></tr>
+          <tr><td>仿真窗口 Q+V</td><td>急停</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">机器人技能可视化演示交互系统 V1.0 · 语音仿真</div>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>

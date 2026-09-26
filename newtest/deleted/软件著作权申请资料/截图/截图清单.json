@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "method": "user-supplied",
+  "screenshots": [
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/01-real_01_home.png",
+      "source": "软件著作权申请资料/用户截图/real_01_home.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/02-real_02_skills.png",
+      "source": "软件著作权申请资料/用户截图/real_02_skills.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/03-real_03_nav.png",
+      "source": "软件著作权申请资料/用户截图/real_03_nav.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/04-real_04_play.png",
+      "source": "软件著作权申请资料/用户截图/real_04_play.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/05-real_05_help.png",
+      "source": "软件著作权申请资料/用户截图/real_05_help.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/06-real_06_skills_3d.png",
+      "source": "软件著作权申请资料/用户截图/real_06_skills_3d.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/07-real_06c_skills_dock_collapsed.png",
+      "source": "软件著作权申请资料/用户截图/real_06c_skills_dock_collapsed.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/08-real_07_nav_3d.png",
+      "source": "软件著作权申请资料/用户截图/real_07_nav_3d.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/09-real_07d_nav_dock_collapsed.png",
+      "source": "软件著作权申请资料/用户截图/real_07d_nav_dock_collapsed.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/10-real_08_play_3d.png",
+      "source": "软件著作权申请资料/用户截图/real_08_play_3d.png"
+    },
+    {
+      "route": "",
+      "url": "",
+      "path": "软件著作权申请资料/截图/11-real_08d_play_dock_collapsed.png",
+      "source": "软件著作权申请资料/用户截图/real_08d_play_dock_collapsed.png"
+    }
+  ],
+  "errors": []
+}

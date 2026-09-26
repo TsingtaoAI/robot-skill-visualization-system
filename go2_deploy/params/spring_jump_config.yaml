@@ -1,0 +1,62 @@
+# 立定弹跳（Isaac Gym go2_spring_jump，47×10 stacked obs，FL/FR/RL/RR）
+# 完全按 go2_eval_spring_jump_gym_policy.py / combo run_spring_jump_phase：
+#   JUMP_KP=20 JUMP_KD=0.5 JUMP_ACTION_SCALE=0.25 JUMP_DISTANCE=1.0 JUMP_FRAME=55
+#   JUMP_STARTUP_STEPS=100 @ 200Hz = 0.5s = 25 拍 @ 50Hz
+#   commands = [jump_distance, 0, jump_flag]，无速度缩放
+#   欧拉角：Isaac get_euler_xyz（由 IMU 四元数算）；进 Ctrl 时相对偏航=0（combo spawn yaw=0）
+# Sit/Stand 用和其他动作一样的 60/5，先站直；进 Ctrl 再切回训练 PD 20/0.5
+# （评估视频是瞬移到站姿再起跳，没有这段软站）
+# 仿真用 scenes/scene_spring_jump.xml：膝关节 ctrlrange ±25，对齐评估 TAU_LIMIT
+# （默认 go2.xml 小腿 ±45.43，空中会转过猛）。真机没有 MJCF 限幅，CTRL 里按
+# |tau|<=tau_limit 比例缩小 kp/kd（12 关节都夹 25，与 Genesis eval 一致）。
+policy_name: "spring_jump.pt"
+use_genesis: False
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 20.0
+ctrl_kd: 0.5
+tau_limit: 25.0
+action_scale: 0.25
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+euler_scale: 1.0
+clip_observations: 100.0
+clip_actions: 100.0
+frame_stack: 10
+num_single_obs: 47
+startup_steps: 25
+jump_frame: 55
+jump_distance: 1.0
+auto_jump: True
+# Unitree FR,FL,RR,RL ← Isaac SPRING_JUMP_DOF FL,FR,RL,RR
+# Isaac: [0, 0.8, -1.5,  0, 0.8, -1.5,  0, 1.0, -1.5,  0, 1.0, -1.5]
+stand_pos: [
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

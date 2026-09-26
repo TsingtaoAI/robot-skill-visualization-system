@@ -1,0 +1,10 @@
+# Vision find-and-go deps
+# python3 -m venv .venv_vision && source .venv_vision/bin/activate
+# pip install -r vision/requirements.txt
+torch>=2.0
+torchvision
+ultralytics>=8.3.0
+opencv-python-headless
+numpy
+pyyaml
+openai-clip

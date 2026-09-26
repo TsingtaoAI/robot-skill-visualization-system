@@ -1,0 +1,77 @@
+<mujoco model="go2 nav corridor">
+  <!-- newtest corridor: start (1.15, 1.15) → default goal (5.5, 5.5).
+       Sizes in this file are MuJoCo half-extents; yaml uses full size. -->
+  <include file="go2.xml"/>
+
+  <statistic center="3.0 3.0 0.2" extent="5.0"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="3 3 1.8" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- walls: full size (0.12, 4.70, 0.55) etc. → half (0.06, 2.35, 0.275) -->
+    <body name="wall_west" pos="0.65 3.00 0.275">
+      <geom type="box" size="0.06 2.35 0.275" rgba="0.45 0.48 0.55 1"/>
+    </body>
+    <body name="wall_south" pos="3.00 0.65 0.275">
+      <geom type="box" size="2.35 0.06 0.275" rgba="0.45 0.48 0.55 1"/>
+    </body>
+    <body name="wall_east" pos="5.35 2.00 0.275">
+      <geom type="box" size="0.06 1.40 0.275" rgba="0.45 0.48 0.55 1"/>
+    </body>
+    <body name="wall_north" pos="2.00 5.35 0.275">
+      <geom type="box" size="1.40 0.06 0.275" rgba="0.45 0.48 0.55 1"/>
+    </body>
+
+    <!-- 7 pillars, full 0.30 → half 0.15 -->
+    <body name="pillar_1" pos="2.00 1.60 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_2" pos="1.40 2.50 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_3" pos="2.80 2.30 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_4" pos="2.20 3.30 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_5" pos="3.60 3.20 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_6" pos="3.00 4.20 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+    <body name="pillar_7" pos="4.60 4.40 0.275">
+      <geom type="box" size="0.15 0.15 0.275" rgba="0.75 0.40 0.28 1"/>
+    </body>
+
+    <!-- visual only (group 2): lidar mj_ray uses group 0 -->
+    <geom name="goal_far" type="sphere" pos="5.5 5.5 0.18" size="0.12" group="2"
+          rgba="0.15 0.85 0.35 0.85" contype="0" conaffinity="0"/>
+    <geom name="goal_corner" type="sphere" pos="0.24 0.24 0.12" size="0.08" group="2"
+          rgba="0.2 0.7 0.95 0.7" contype="0" conaffinity="0"/>
+    <geom name="goal_left_rear" type="sphere" pos="0.24 3.00 0.12" size="0.08" group="2"
+          rgba="0.2 0.7 0.95 0.55" contype="0" conaffinity="0"/>
+    <geom name="goal_right_rear" type="sphere" pos="3.00 0.24 0.12" size="0.08" group="2"
+          rgba="0.2 0.7 0.95 0.55" contype="0" conaffinity="0"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="nav_spawn" qpos="1.15 1.15 0.27 0.9238795 0 0 0.3826834 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8"
+         ctrl="0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8 0 0.9 -1.8"/>
+  </keyframe>
+</mujoco>

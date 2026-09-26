@@ -1,0 +1,24 @@
+robot: "go2"  # Robot name, "go2", "b2", "b2w", "h1", "go2w", "g1"
+robot_scene: "scene.xml" # Robot scene, /unitree_robots/[robot]/scene.xml 
+
+domain_id: 1    # Domain id
+interface: "lo" # Interface 
+
+use_joystick: 1 # 1=enable UnitreeJoystick → wireless_remote; 0=still uses keyboard
+joystick_type: "keyboard" # "keyboard" | "xbox" | "switch" | "yahboom" | "betop"
+joystick_device: "/dev/input/js0" # Device path (USB types only)
+joystick_bits: 16 # Some game controllers may only have 8-bit accuracy
+
+print_scene_information: 1 # Print link, joint and sensors information of robot
+
+enable_elastic_band: 0 # Virtual spring band, used for lifting h1
+
+# Depth camera settings
+enable_depth: 1
+depth_width: 320
+depth_height: 240
+crop_left: 8
+far_clip: 10.0
+near_clip: 0.175
+depth_dt: 0.1 # Depth camera update interval (s)
+enable_lidar: 0 # 1=publish 2D scan on rt/utlidar/cloud (run_sim.sh nav passes -l 1)

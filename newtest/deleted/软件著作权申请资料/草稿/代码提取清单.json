@@ -1,0 +1,254 @@
+{
+  "software_name": "机器人技能可视化演示交互系统",
+  "version": "V1.0",
+  "project_root": "/home/dell/genesis/newtest",
+  "file_count": 23,
+  "material_line_count": 5565,
+  "source_line_count": 6237,
+  "selected_source_line_count": 5542,
+  "lines_per_page": 50,
+  "total_pages": 112,
+  "target_pages": 60,
+  "available_candidate_line_count": 33133,
+  "available_candidate_pages": 663,
+  "supplement_status": "候选源码可达到前30页/后30页要求",
+  "mode": "front30_back30",
+  "selection_file": "软件著作权申请资料/草稿/代码文件选择.json",
+  "outputs": [
+    "代码-前30页.md",
+    "代码-后30页.md"
+  ],
+  "files": [
+    {
+      "path": "hub.py",
+      "source_line_count": 418,
+      "blank_line_count": 48,
+      "selected_line_start": 1,
+      "selected_line_end": 418,
+      "selected_line_count": 370,
+      "material_line_start": 1,
+      "material_line_end": 371
+    },
+    {
+      "path": "frontend/index.html",
+      "source_line_count": 120,
+      "blank_line_count": 4,
+      "selected_line_start": 1,
+      "selected_line_end": 120,
+      "selected_line_count": 116,
+      "material_line_start": 372,
+      "material_line_end": 488
+    },
+    {
+      "path": "frontend/skills.html",
+      "source_line_count": 111,
+      "blank_line_count": 5,
+      "selected_line_start": 1,
+      "selected_line_end": 111,
+      "selected_line_count": 106,
+      "material_line_start": 489,
+      "material_line_end": 595
+    },
+    {
+      "path": "frontend/nav.html",
+      "source_line_count": 89,
+      "blank_line_count": 5,
+      "selected_line_start": 1,
+      "selected_line_end": 89,
+      "selected_line_count": 84,
+      "material_line_start": 596,
+      "material_line_end": 680
+    },
+    {
+      "path": "frontend/play.html",
+      "source_line_count": 92,
+      "blank_line_count": 5,
+      "selected_line_start": 1,
+      "selected_line_end": 92,
+      "selected_line_count": 87,
+      "material_line_start": 681,
+      "material_line_end": 768
+    },
+    {
+      "path": "frontend/help.html",
+      "source_line_count": 98,
+      "blank_line_count": 8,
+      "selected_line_start": 1,
+      "selected_line_end": 98,
+      "selected_line_count": 90,
+      "material_line_start": 769,
+      "material_line_end": 859
+    },
+    {
+      "path": "frontend/css/app.css",
+      "source_line_count": 608,
+      "blank_line_count": 86,
+      "selected_line_start": 1,
+      "selected_line_end": 608,
+      "selected_line_count": 522,
+      "material_line_start": 860,
+      "material_line_end": 1382
+    },
+    {
+      "path": "frontend/js/app.js",
+      "source_line_count": 240,
+      "blank_line_count": 16,
+      "selected_line_start": 1,
+      "selected_line_end": 240,
+      "selected_line_count": 224,
+      "material_line_start": 1383,
+      "material_line_end": 1607
+    },
+    {
+      "path": "common/viser_hud.py",
+      "source_line_count": 1021,
+      "blank_line_count": 88,
+      "selected_line_start": 1,
+      "selected_line_end": 1021,
+      "selected_line_count": 933,
+      "material_line_start": 1608,
+      "material_line_end": 2541
+    },
+    {
+      "path": "common/viser_theme.py",
+      "source_line_count": 79,
+      "blank_line_count": 14,
+      "selected_line_start": 1,
+      "selected_line_end": 79,
+      "selected_line_count": 65,
+      "material_line_start": 2542,
+      "material_line_end": 2607
+    },
+    {
+      "path": "common/viser_hotkeys.py",
+      "source_line_count": 56,
+      "blank_line_count": 11,
+      "selected_line_start": 1,
+      "selected_line_end": 56,
+      "selected_line_count": 45,
+      "material_line_start": 2608,
+      "material_line_end": 2653
+    },
+    {
+      "path": "common/viser_status.py",
+      "source_line_count": 94,
+      "blank_line_count": 11,
+      "selected_line_start": 1,
+      "selected_line_end": 94,
+      "selected_line_count": 83,
+      "material_line_start": 2654,
+      "material_line_end": 2737
+    },
+    {
+      "path": "common/viser_camera.py",
+      "source_line_count": 162,
+      "blank_line_count": 26,
+      "selected_line_start": 1,
+      "selected_line_end": 162,
+      "selected_line_count": 136,
+      "material_line_start": 2738,
+      "material_line_end": 2874
+    },
+    {
+      "path": "common/viser_robot.py",
+      "source_line_count": 117,
+      "blank_line_count": 21,
+      "selected_line_start": 1,
+      "selected_line_end": 117,
+      "selected_line_count": 96,
+      "material_line_start": 2875,
+      "material_line_end": 2971
+    },
+    {
+      "path": "common/viser_lifecycle.py",
+      "source_line_count": 89,
+      "blank_line_count": 12,
+      "selected_line_start": 1,
+      "selected_line_end": 89,
+      "selected_line_count": 77,
+      "material_line_start": 2972,
+      "material_line_end": 3049
+    },
+    {
+      "path": "skills/__init__.py",
+      "source_line_count": 45,
+      "blank_line_count": 7,
+      "selected_line_start": 1,
+      "selected_line_end": 45,
+      "selected_line_count": 38,
+      "material_line_start": 3050,
+      "material_line_end": 3088
+    },
+    {
+      "path": "skills/app.py",
+      "source_line_count": 1060,
+      "blank_line_count": 113,
+      "selected_line_start": 1,
+      "selected_line_end": 1060,
+      "selected_line_count": 947,
+      "material_line_start": 3089,
+      "material_line_end": 4036
+    },
+    {
+      "path": "nav/ui.py",
+      "source_line_count": 884,
+      "blank_line_count": 90,
+      "selected_line_start": 1,
+      "selected_line_end": 884,
+      "selected_line_count": 794,
+      "material_line_start": 4037,
+      "material_line_end": 4831
+    },
+    {
+      "path": "play/controls.py",
+      "source_line_count": 637,
+      "blank_line_count": 88,
+      "selected_line_start": 1,
+      "selected_line_end": 637,
+      "selected_line_count": 549,
+      "material_line_start": 4832,
+      "material_line_end": 5381
+    },
+    {
+      "path": "run.sh",
+      "source_line_count": 70,
+      "blank_line_count": 7,
+      "selected_line_start": 1,
+      "selected_line_end": 70,
+      "selected_line_count": 63,
+      "material_line_start": 5382,
+      "material_line_end": 5445
+    },
+    {
+      "path": "paths.py",
+      "source_line_count": 83,
+      "blank_line_count": 15,
+      "selected_line_start": 1,
+      "selected_line_end": 83,
+      "selected_line_count": 68,
+      "material_line_start": 5446,
+      "material_line_end": 5514
+    },
+    {
+      "path": "bootstrap.py",
+      "source_line_count": 21,
+      "blank_line_count": 5,
+      "selected_line_start": 1,
+      "selected_line_end": 21,
+      "selected_line_count": 16,
+      "material_line_start": 5515,
+      "material_line_end": 5531
+    },
+    {
+      "path": "common/import_utils.py",
+      "source_line_count": 43,
+      "blank_line_count": 10,
+      "selected_line_start": 1,
+      "selected_line_end": 43,
+      "selected_line_count": 33,
+      "material_line_start": 5532,
+      "material_line_end": 5565
+    }
+  ],
+  "safe_software_filename": "机器人技能可视化演示交互系统"
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>语音仿真</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f1c2e; color: #eef1f5; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .bar {
+      position: fixed; left: 0; right: 0; top: 0; z-index: 5;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+      padding: 10px 16px; background: rgba(15, 28, 46, 0.88); border-bottom: 1px solid #2a4060;
+    }
+    button, a.back {
+      border: 0; border-radius: 4px; padding: 8px 14px; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none;
+    }
+    #mic { background: #1e4a8c; color: white; }
+    #mic.live { background: #a33b3b; }
+    a.back { background: transparent; color: #d6e4f7; border: 1px solid #3d5a80; }
+    #status { color: #d6e4f7; font-size: 14px; }
+    #said { color: #f7ead3; font-size: 14px; }
+    iframe { position: fixed; inset: 52px 0 0 0; width: 100%; height: calc(100% - 52px); border: 0; background: #111; }
+    .hint { position: fixed; left: 16px; bottom: 16px; z-index: 5; max-width: 36rem; color: #c9d6e8; font-size: 13px; background: rgba(15,28,46,.75); padding: 8px 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a class="back" href="/">返回门户</a>
+    <button id="mic" type="button">按住说话</button>
+    <span id="status">正在连接…</span>
+    <span id="said"></span>
+  </div>
+  <iframe id="view" title="仿真画面"></iframe>
+  <div class="hint">仿真会自动站立并进入可执行指令的状态，稍等几秒后按住说话即可。急停是仿真窗口里的 Q+V。</div>
+  <script>
+    const statusEl = document.getElementById("status");
+    const saidEl = document.getElementById("said");
+    const micBtn = document.getElementById("mic");
+    const host = location.hostname || "127.0.0.1";
+    const proto = location.protocol === "https:" ? "https:" : "http:";
+    const wsProto = location.protocol === "https:" ? "wss:" : "ws:";
+    document.getElementById("view").src = `${proto}//${host}:${window.VISER_PORT || 8184}`;
+    const back = document.querySelector("a.back");
+    back.href = `${proto}//${host}:8090/`;
+
+    let ws;
+    let audioCtx;
+    let processor;
+    let source;
+    let stream;
+    let player = new Audio();
+
+    function setStatus(text) { statusEl.textContent = text; }
+
+    function connect() {
+      ws = new WebSocket(`${wsProto}//${host}:${location.port}/ws`);
+      ws.binaryType = "arraybuffer";
+      ws.onopen = () => setStatus("已连接。按住按钮说话。");
+      ws.onclose = () => {
+        setStatus("连接已断开，正在重连…");
+        setTimeout(connect, 1500);
+      };
+      ws.onerror = () => setStatus("连接失败");
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (_) { return; }
+        if (msg.type === "status") setStatus(msg.text || "");
+        if (msg.type === "transcript") {
+          saidEl.textContent = msg.text ? ("听到：" + msg.text) : "";
+          if (msg.speak) setStatus("播报：" + msg.speak);
+        }
+        if (msg.type === "audio" && msg.wav_b64) {
+          player.src = "data:audio/wav;base64," + msg.wav_b64;
+          player.play().catch(() => setStatus("浏览器拦截了自动播放，请再点一次页面"));
+        }
+        if (msg.type === "error") setStatus(msg.text || "出错");
+      };
+    }
+    connect();
+
+    function downsample(input, inRate, outRate) {
+      if (inRate === outRate) return input;
+      const ratio = inRate / outRate;
+      const n = Math.floor(input.length / ratio);
+      const out = new Float32Array(n);
+      for (let i = 0; i < n; i++) out[i] = input[Math.floor(i * ratio)];
+      return out;
+    }
+
+    async function startMic() {
+      if (!audioCtx) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        audioCtx = new AudioContext();
+        source = audioCtx.createMediaStreamSource(stream);
+        processor = audioCtx.createScriptProcessor(4096, 1, 1);
+        processor.onaudioprocess = (ev) => {
+          if (!ws || ws.readyState !== 1 || !micBtn.classList.contains("live")) return;
+          const raw = ev.inputBuffer.getChannelData(0);
+          const samples = downsample(raw, audioCtx.sampleRate, 16000);
+          const pcm = new Int16Array(samples.length);
+          for (let i = 0; i < samples.length; i++) {
+            const s = Math.max(-1, Math.min(1, samples[i]));
+            pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+          }
+          ws.send(pcm.buffer);
+        };
+        source.connect(processor);
+        processor.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      micBtn.classList.add("live");
+      micBtn.textContent = "正在听…松开结束";
+      if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "listen", on: true }));
+    }
+
+    function stopMic() {
+      micBtn.classList.remove("live");
+      micBtn.textContent = "按住说话";
+      if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "listen", on: false }));
+    }
+
+    micBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); startMic().catch((err) => setStatus("无法打开麦克风：" + err.message)); });
+    micBtn.addEventListener("pointerup", stopMic);
+    micBtn.addEventListener("pointerleave", stopMic);
+  </script>
+</body>
+</html>

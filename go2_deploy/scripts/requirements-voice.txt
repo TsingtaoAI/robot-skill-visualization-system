@@ -1,0 +1,6 @@
+# 仿真听写。优先 bash scripts/setup_voice.sh（会装本地 FunASR 仓库）。
+funasr
+sounddevice
+soundfile
+numpy
+kaldi-native-fbank

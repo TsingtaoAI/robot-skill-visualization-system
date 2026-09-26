@@ -1,0 +1,75 @@
+# Standalone sim nav only (`bash run_sim.sh nav`).
+# Agent / real robot keep params/nav_config.yaml.
+policy_name: "wtw_model.pt"
+use_genesis: True
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 20
+ctrl_kd: 0.5
+action_scale: 0.25
+lin_vel_scale: 1.0
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+frame_stack: 5
+num_single_obs: 61
+num_gaits: 4
+gait_period_range: [0.3, 0.6]
+base_height_target_range: [0.2, 0.34]
+foot_clearance_target_range: [0.04, 0.12]
+pitch_target_range: [-0.3, 0.3]
+theta_fl: [0.0, 0.0, 0.5, 0.0]
+theta_fr: [0.5, 0.0, 0.0, 0.0]
+theta_rl: [0.5, 0.0, 0.5, 0.5]
+theta_rr: [0.0, 0.0, 0.0, 0.5]
+stand_pos: [0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 0.8, -1.5]
+sit_pos: [0.04, 1.3, -2.87, -0.02, 1.29, -2.86, -0.33, 1.27, -2.81, 0.32, 1.28, -2.87]
+
+# --- navigation (autonomy_stack path-library) ---
+default_goal_body: [2.5, 0.0]
+start: [1.15, 1.15]
+goal_world: [5.5, 5.5]
+preset_goals:
+  - id: far
+    xy: [5.5, 5.5]
+  - id: corner
+    xy: [0.24, 0.24]
+  - id: left_rear
+    xy: [0.24, 3.00]
+  - id: right_rear
+    xy: [3.00, 0.24]
+
+nav_speed: 0.25
+path_folder: "autonomy_paths"
+slam_pose_file: "/tmp/go2_slam_pose.json"
+slam_pose_max_age_s: 0.50
+prefer_slam_pose: true
+pose_topic: "rt/sportmodestate"
+lidar_topic: "rt/utlidar/cloud"
+lidar_body_offset: [0.30, 0.0]
+lidar_range: 4.5
+lidar_scan_z: 0.10
+lidar_min_range: 0.15
+occupancy_z_min: 0.05
+occupancy_z_max: 0.55
+ray_stop_margin: 0.10
+
+lookahead: 0.50
+goal_reach_dist: 0.35
+goal_reach_hold_frames: 50
+replan_interval: 3
+forbid_reverse: true
+
+hard_stop_dist: 0.55
+hard_stop_release_dist: 0.80
+hard_stop_cone_deg: 35.0
+
+cmd_limits:
+  vx: [-0.5, 0.5]
+  vy: [-0.5, 0.5]
+  w: [-1.5, 1.5]
+
+seed_static_map: false
+walls: []
+pillars: []

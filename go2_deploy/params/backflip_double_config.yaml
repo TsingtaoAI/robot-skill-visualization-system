@@ -1,0 +1,48 @@
+# 后空翻连续两次（Genesis go2_backflip -e double，60-dim，FR/FL/RR/RL）
+# 与 backflip 同结构，episode_s=3 → 150 步
+policy_name: "backflip_double.pt"
+use_genesis: True
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 70.0
+ctrl_kd: 3.0
+action_scale: 0.5
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+clip_observations: 100.0
+clip_actions: 100.0
+num_obs: 60
+episode_s: 3.0
+extra_s: 0.5
+startup_steps: 0
+# Genesis / Unitree order FR,FL,RR,RL
+stand_pos: [
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

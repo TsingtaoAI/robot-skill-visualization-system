@@ -1,0 +1,12 @@
+20-from legged_gym.envs.GO2_Stand.GO2_Handstand.Go2_handstand_Config import GO2Cfg_Handstand,GO2CfgPPO_Handstand
+21-
+22:from legged_gym.envs.GO2_Stand.GO2_Handstand_Timed.Go2_handstand_timed import Go2_handstand_timed
+23:from legged_gym.envs.GO2_Stand.GO2_Handstand_Timed.Go2_handstand_timed_Config import GO2Cfg_Handstand_Timed, GO2CfgPPO_Handstand_Timed
+24-
+25-from legged_gym.envs.GO2_Stand.GO2_Leggedstand.Go2_legstand import Go2_legstand
+--
+39-task_registry.register( "go2_jump", GO2_JUMP_Robot, GO2_JUMP_Cfg_Yu(), GO2_JUMP_PPO_Yu())
+40-task_registry.register( "go2_handstand", Go2_stand, GO2Cfg_Handstand(), GO2CfgPPO_Handstand())
+41:task_registry.register( "go2_handstand_timed", Go2_handstand_timed, GO2Cfg_Handstand_Timed(), GO2CfgPPO_Handstand_Timed())
+42-task_registry.register( "go2_leggedstand", Go2_legstand, GO2Cfg_Leggedstand(), GO2CfgPPO_Leggedstand())
+43-task_registry.register( "go2_leggedstand_cycle", Go2_legstand_cycle, GO2Cfg_Leggedstand_Cycle(), GO2CfgPPO_Leggedstand_Cycle())

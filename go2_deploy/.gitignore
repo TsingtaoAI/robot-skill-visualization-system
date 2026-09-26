@@ -1,0 +1,19 @@
+# IDE
+.vscode
+.env
+.env.local
+
+build
+
+logs
+
+.venv-voice/
+.venv-piper/
+voices/*.onnx
+voices/*.onnx.json
+voices/*.wav
+voices/*.pid
+voices/*.log
+build_mic/
+.venv_vision/
+vision/models/*.pt

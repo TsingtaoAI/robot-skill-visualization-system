@@ -1,0 +1,348 @@
+{
+  "software_name": "机器人技能可视化演示交互系统",
+  "product_positioning": "面向四足机器人技能、导航与运动遥控能力的 Web 可视化演示与人机交互控制软件。用户通过统一门户进入三维演示页，用底部作业坞与快捷键触发技能、设置导航终点并遥控运动参数，实时观察仿真执行过程。登记客体为可视化演示交互系统本身，调用仿真与策略模块完成演示。",
+  "industry": "机器人与智能装备演示 / 科研教学可视化",
+  "target_users": [
+    "科研与教学演示操作人员",
+    "机器人算法与交互展示讲解人员",
+    "需要整理软著登记材料的项目人员"
+  ],
+  "core_value": "把技能触发、点地导航与按住遥控统一到同一套 Web 门户与三维 HUD 交互中，演示人员无需深入仿真引擎细节即可完成展示与讲解。",
+  "business_features": [
+    "统一产品门户与演示服务启停",
+    "技能三维可视化触发与急停复位",
+    "导航点地设终点与传感器可视化",
+    "运动遥控按住固定速与步态档位",
+    "R.S.V.I.S. 顶栏 HUD 与悬停底坞"
+  ],
+  "business_feature_details": {
+    "统一产品门户与演示服务启停": "首页展示软件品牌、三大模块入口与端口在线状态；支持「启动并打开」「停止演示」托管拉起或结束技能/导航/遥控服务。",
+    "技能三维可视化触发与急停复位": "在三维窗通过五技能横排按钮或数字键 1–5 触发前脚直立、后腿站立、后空翻、弹跳、连续后空翻；支持复位、急停、重放与相机锁定/自由。",
+    "导航点地设终点与传感器可视化": "在障碍场景中点地设终点或预览/收藏终点，START NAV 或空格启停导航，可切换场景与速度档，并开关 Lidar 点云。",
+    "运动遥控按住固定速与步态档位": "按住 WASD/QE 以默认固定速度覆盖指令、松手停止；步态/幅度/周期/高度单选高亮；本页相机用 IJKL；急停键 B。",
+    "R.S.V.I.S. 顶栏 HUD 与悬停底坞": "三维页统一顶栏信息条与底部可悬停展开的控制坞，减少遮挡并统一产品观感。"
+  },
+  "operation_flow": [
+    "在已安装依赖的环境中启动门户（默认端口 8090），浏览器打开门户首页",
+    "在首页查看三大模块状态，点击「启动并打开」进入对应三维演示，或先浏览技能库/导航/遥控引导页",
+    "在技能页悬停展开底坞，触发技能并观察三维执行；需要时复位、急停或切换相机",
+    "在导航页选择场景、点地设终点、调节速度后开始导航，可开关 Lidar",
+    "在遥控页按住方向键遥控机器狗，切换步态与档位，结束后急停",
+    "需要说明时打开帮助页查看环境、端口与快捷键；演示结束可在门户停止演示"
+  ],
+  "application_purpose": "用于四足机器人技能、导航与遥控能力的可视化演示与人机交互控制。",
+  "main_functions": "本软件提供统一 Web 产品门户与三维可视化交互控制。门户首页展示软件名称与版本、技能可视化、导航可视化、运动遥控三大模块入口，并显示各演示服务在线状态，支持一键启动并打开或停止演示。技能库、导航引导、运动遥控引导与帮助说明页分别介绍模块用途、操作步骤与快捷键。技能三维演示页采用 R.S.V.I.S. 顶栏与悬停展开底坞，用户可通过按钮或数字键触发前脚直立、后腿站立循环、后空翻、弹跳、连续后空翻等技能，并支持复位、急停、重放及相机锁定/自由切换。导航三维演示页支持场景选择与加载、速度档调节、点地设终点、终点预览与收藏、开始/停止导航以及 Lidar 点云开关。运动遥控三维演示页支持按住 WASD/QE 以默认固定速度覆盖运动指令、松手停止，步态与幅度/周期/高度档位单选高亮，以及本页相机 IJKL 控制与急停。三维页统一提供状态日志与回门户入口。本系统调用仿真与策略模块完成演示，著作权客体为可视化演示交互系统。",
+  "technical_characteristics": "Web 三维可视化；统一产品主题与自研 HUD/悬停底坞；热键与点击代理；权威遥控指令每帧写入。",
+  "software_technical_option": "应用软件",
+  "software_category": "应用软件",
+  "manual_sections": [
+    {
+      "title": "说明",
+      "intent": "交代软件用途、适用对象与著作权边界表述。",
+      "paragraphs": [
+        "本软件面向四足机器人技能与导航能力的展示需求，提供统一的 Web 可视化演示与人机交互控制入口。",
+        "本系统调用仿真与策略模块进行演示，说明书描述的是可视化交互操作，不展开第三方仿真引擎或训练算法细节。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "功能特点",
+      "intent": "概括门户、技能、导航、遥控与 HUD 交互特点。",
+      "paragraphs": [],
+      "include_feature_overview": true,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "系统要求",
+      "intent": "说明操作系统、浏览器、Python 环境与硬件建议。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "操作说明",
+      "intent": "按门户与三维演示真实页面逐章说明操作。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": true,
+      "include_operation_flow": true
+    }
+  ],
+  "manual_modules": [
+    {
+      "title": "系统门户首页",
+      "evidence": [
+        "frontend/index.html",
+        "frontend/js/app.js",
+        "hub.py",
+        "softcopyright/软件说明书.md",
+        "softcopyright/screenshots/real_01_home.png"
+      ],
+      "purpose": "作为软件总入口，展示品牌与三大演示模块，并启停演示服务。",
+      "usage": "演示开始前，操作人员打开门户确认服务状态，再启动技能、导航或遥控演示。",
+      "entry": "浏览器访问 http://localhost:8090，或从其他门户页点击顶部「首页」。",
+      "visible_elements": [
+        "品牌标题与版本",
+        "三大模块卡片与说明",
+        "启动并打开 / 停止演示按钮",
+        "端口在线状态徽章",
+        "进入技能库、操作说明链接"
+      ],
+      "operation_steps": [
+        "打开门户首页，查看技能、导航、运动遥控模块卡片与状态徽章。",
+        "需要演示某一模块时，点击对应「启动并打开」，等待服务就绪后自动打开三维页。",
+        "演示结束后可点击「停止演示」结束托管进程，或关闭三维页后返回门户。"
+      ],
+      "validation_rules": [
+        "演示服务未安装或未就绪时，状态可能显示未启动，需先完成环境安装或等待启动。",
+        "停止按钮在对应演示未运行时可能不可用。"
+      ],
+      "feedback": [
+        "状态徽章从检测中变为在线或未启动。",
+        "启动成功后浏览器打开对应演示端口页面。"
+      ],
+      "screenshot": "预留系统门户首页截图（可用 softcopyright/screenshots/real_01_home.png）"
+    },
+    {
+      "title": "技能库与导航/遥控引导页",
+      "evidence": [
+        "frontend/skills.html",
+        "frontend/nav.html",
+        "frontend/play.html",
+        "softcopyright/screenshots/real_02_skills.png",
+        "softcopyright/screenshots/real_03_nav.png",
+        "softcopyright/screenshots/real_04_play.png"
+      ],
+      "purpose": "在进入三维窗前介绍各模块用途、步骤与快捷键，并提供启动入口。",
+      "usage": "讲解人员或操作人员先阅读引导说明，再启动对应三维演示。",
+      "entry": "门户顶部导航「技能库」「导航演示」「运动遥控」，或首页模块卡片链接。",
+      "visible_elements": [
+        "模块说明与工作流步骤",
+        "快捷键预告表",
+        "启动并打开 / 停止演示按钮",
+        "服务状态徽章"
+      ],
+      "operation_steps": [
+        "打开对应引导页阅读功能说明与快捷键。",
+        "点击「启动并打开」进入三维演示窗。",
+        "需要结束时可点「停止演示」返回门户继续其他模块。"
+      ],
+      "validation_rules": [],
+      "feedback": [
+        "状态徽章反映演示端口是否在线。",
+        "启动后打开三维演示页面。"
+      ],
+      "screenshot": "预留技能库、导航引导、运动遥控引导页截图（real_02～real_04）"
+    },
+    {
+      "title": "技能可视化三维演示",
+      "evidence": [
+        "skills/app.py",
+        "common/viser_hud.py",
+        "softcopyright/软件说明书.md",
+        "softcopyright/screenshots/real_06_skills_3d.png"
+      ],
+      "purpose": "在三维场景中触发高动态技能并观察执行过程。",
+      "usage": "展示机器狗技能时，操作人员通过底坞或数字键触发技能，并用相机锁定/自由切换视角。",
+      "entry": "门户启动技能演示后打开 http://localhost:8081，或从技能库页启动。",
+      "visible_elements": [
+        "R.S.V.I.S. 顶栏与模块名",
+        "中央三维仿真场景",
+        "底部悬停展开控制坞",
+        "五技能按钮与 RESET/STOP/REPLAY",
+        "锁定相机 / 自由相机",
+        "状态日志"
+      ],
+      "operation_steps": [
+        "将鼠标移到页面底部标题条，控制坞自动展开。",
+        "点击五技能之一或按数字键 1–5 触发技能。",
+        "需要时切换锁定相机或自由相机；自由模式下用 WASD、方向键与滚轮调整视角。",
+        "按 R 或点 RESET 复位，按 Esc 或点 STOP 急停，按 F 或点 REPLAY 重放上一技能。"
+      ],
+      "validation_rules": [
+        "当前技能未完成时再次触发可能无响应，需等待完成或急停/复位。",
+        "底坞收起时需将鼠标移到底部才能看到控制区。"
+      ],
+      "feedback": [
+        "三维场景中机器人执行对应动作。",
+        "状态日志记录触发与运行信息。",
+        "选中的相机模式带 ON 标记。"
+      ],
+      "screenshot": "预留底坞展开与收起对照截图（real_06、real_06c）"
+    },
+    {
+      "title": "导航可视化三维演示",
+      "evidence": [
+        "nav/ui.py",
+        "nav/app.py",
+        "softcopyright/软件说明书.md",
+        "softcopyright/screenshots/real_07_nav_3d.png"
+      ],
+      "purpose": "在障碍场景中设置终点并观察自主导航与避障。",
+      "usage": "讲解导航避障时，操作人员选择场景、点地设终点并开始导航，可开关 Lidar。",
+      "entry": "门户启动导航演示后打开 http://localhost:8082。",
+      "visible_elements": [
+        "顶栏 HUD",
+        "三维场景与终点标记",
+        "Scene Selection / Velocity / Target / Action / Status 五区底坞",
+        "Lidar 开关与状态日志"
+      ],
+      "operation_steps": [
+        "可选：选择 CORRIDOR/FENCE/OPEN8 场景后加载，或重置场景。",
+        "在三维中点击地面设置终点，或使用预览终点、收藏终点、前往收藏终点。",
+        "选择 SLOW/NORMAL/FAST 或按 T/Y 调速后，点 START NAV 或按空格开始导航。",
+        "需要时开关 Lidar 点云；到达后可继续设新终点或停止导航。"
+      ],
+      "validation_rules": [
+        "未设置有效终点时不宜直接开始导航。",
+        "相机在自由模式下可用 WASD 与方向键调整视角。"
+      ],
+      "feedback": [
+        "终点标记出现在场景中。",
+        "导航开始后机器人沿路径运动，日志记录状态。",
+        "Lidar 开启时可见点云。"
+      ],
+      "screenshot": "预留导航底坞展开与收起截图（real_07、real_07d）"
+    },
+    {
+      "title": "运动遥控三维演示",
+      "evidence": [
+        "play/controls.py",
+        "play/app.py",
+        "softcopyright/软件说明书.md",
+        "softcopyright/screenshots/real_08_play_3d.png"
+      ],
+      "purpose": "通过键盘或底坞实时遥控机器狗运动与步态参数。",
+      "usage": "人在环遥控演示时，操作人员按住方向键控制运动，切换步态与档位，并调整本页相机。",
+      "entry": "门户启动运动遥控后打开 http://localhost:8083。",
+      "visible_elements": [
+        "顶栏 TELEOP-DEMO",
+        "Move / Gait / Tune / Camera·Action / Status 五区底坞",
+        "步态与档位单选高亮",
+        "锁定/自由相机"
+      ],
+      "operation_steps": [
+        "鼠标移到底部展开控制坞。",
+        "按住 W/S、A/D、Q/E 以默认固定速度覆盖指令，松手该轴停止。",
+        "按 1–4 切换步态，按幅度/周期/高度档位键调节参数。",
+        "需要调视角时切换自由相机，用 IJKL 平移、UO 升降；方向键与滚轮调整旋转与远近。",
+        "演示结束按 B 或空格急停。"
+      ],
+      "validation_rules": [
+        "本页 WASD 用于控制机器狗，相机平移改用 IJKL。",
+        "急停后三轴速度归零。"
+      ],
+      "feedback": [
+        "机器狗按当前指令运动或停止。",
+        "选中的步态与档位带 ON 高亮。",
+        "状态区反映当前控制状态。"
+      ],
+      "screenshot": "预留遥控底坞展开与收起截图（real_08、real_08d）"
+    },
+    {
+      "title": "帮助说明页",
+      "evidence": [
+        "frontend/help.html",
+        "softcopyright/screenshots/real_05_help.png"
+      ],
+      "purpose": "集中提供软件信息、运行环境、启动命令、端口与快捷键总表及常见问题。",
+      "usage": "操作人员遇到启动或键位疑问时查阅本页。",
+      "entry": "门户顶部「帮助说明」或首页「操作说明」。",
+      "visible_elements": [
+        "软件信息与环境说明",
+        "启动命令与端口表",
+        "快捷键总表",
+        "常见问题列表"
+      ],
+      "operation_steps": [
+        "打开帮助说明页，按章节查阅环境、端口与快捷键。",
+        "对照常见问题处理未启动、连接失败或底坞不可见等情况。"
+      ],
+      "validation_rules": [],
+      "feedback": [
+        "页面展示完整帮助正文，可与操作手册对照。"
+      ],
+      "screenshot": "预留帮助说明页截图（real_05_help.png）"
+    }
+  ],
+  "system_requirements": [
+    {
+      "item": "操作系统",
+      "minimum": "Linux（推荐 Ubuntu）",
+      "recommended": "Ubuntu + NVIDIA 驱动建议 ≥570"
+    },
+    {
+      "item": "浏览器",
+      "minimum": "现代浏览器",
+      "recommended": "Chrome / Edge / Firefox"
+    },
+    {
+      "item": "运行环境",
+      "minimum": "conda 环境 lr_gen（Python 3.10）+ 本目录 pip install -e \".[genesis]\"",
+      "recommended": "PyTorch 2.8+cu126；有 GPU 时去掉 --cpu"
+    },
+    {
+      "item": "硬件",
+      "minimum": "通用 PC/工作站，可用 CPU 模式演示",
+      "recommended": "建议 NVIDIA GPU"
+    }
+  ],
+  "faq": [
+    {
+      "question": "门户显示「未启动」怎么办？",
+      "answer": "先启动对应 run.sh，或在门户点击「启动并打开」等待服务就绪。"
+    },
+    {
+      "question": "三维页无法连接？",
+      "answer": "检查端口占用与防火墙；远程访问时门户会按当前主机名打开演示地址。"
+    },
+    {
+      "question": "技能按钮没有反应？",
+      "answer": "等待当前技能完成，或按 Esc 急停 / 点复位后再触发。"
+    },
+    {
+      "question": "底部控制坞看不到？",
+      "answer": "将鼠标移到页面最下方标题条，控制坞会自动展开。"
+    },
+    {
+      "question": "如何结束演示？",
+      "answer": "关闭三维网页，或在门户点击「停止演示」；门户终端可用 Ctrl+C 退出。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "R.S.V.I.S.",
+      "definition": "本软件简称，指机器人技能可视化演示交互系统的产品门户与三维交互界面。"
+    },
+    {
+      "term": "产品门户",
+      "definition": "浏览器中的统一入口网站，用于查看模块状态并启停三维演示服务。"
+    },
+    {
+      "term": "底部作业坞",
+      "definition": "三维演示页底部可悬停展开的控制区，集中放置技能、导航或遥控相关按钮。"
+    },
+    {
+      "term": "锁定相机 / 自由相机",
+      "definition": "锁定时相机跟随机器人；自由时解除跟随，可用键盘与滚轮调整视角。"
+    },
+    {
+      "term": "按住固定速覆盖",
+      "definition": "运动遥控中按住方向键时以默认固定速度直接覆盖当前指令，松手后该轴归零。"
+    },
+    {
+      "term": "Lidar",
+      "definition": "导航演示中可开关的激光雷达点云可视化，用于观察周围感知结果。"
+    }
+  ],
+  "model_review_notes": [
+    "口径与 softcopyright/申请信息摘要.md、软件说明书.md、README.md 一致：软件全称机器人技能可视化演示交互系统，简称 R.S.V.I.S.，版本 V1.0。",
+    "著作权边界：调用仿真与策略模块演示，客体为可视化演示交互系统，不把 legged_gym/rsl_rl/vendor 当申报主体。",
+    "manual_modules 按真实门户页与三维页编写，截图可复用 softcopyright/screenshots/real_*.png。",
+    "行业判断来自项目 README 与说明书，非关键字表。"
+  ]
+}

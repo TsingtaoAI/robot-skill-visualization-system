@@ -1,0 +1,58 @@
+# 定时前腿倒立（Isaac Gym go2_leggedstand_timed_v2，49-dim）
+# 权重: logs/go2_leggedstand_timed_v2/Sep13_21-09-30_/model_8000.pt
+# 相对旧 legstand 多 remain_norm：倒立 hold_s 秒后策略自己收回。不覆盖 legstand.pt。
+policy_name: "legstand_timed.pt"
+use_genesis: False
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 40.0
+ctrl_kd: 1.0
+action_scale: 0.25
+lin_vel_scale: 2.0
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+cmd_lin_x_scale: 0.4
+cmd_lin_y_scale: 0.0
+cmd_ang_z_scale: 0.4
+clip_observations: 100.0
+clip_actions: 100.0
+frame_stack: 1
+num_single_obs: 49
+startup_steps: 75
+# 训练: rise_s=6, hold 4–12s, recover ~8s。默认 hold=10 对齐 play.py HOLD_S=10。
+rise_s: 6.0
+hold_s: 10.0
+hold_s_min: 4.0
+hold_s_max: 12.0
+recover_s: 8.0
+# Unitree real order FR,FL,RR,RL converted from Isaac FL,FR,RL,RR default
+stand_pos: [
+    -0.1,
+    0.8,
+    -1.5,
+    0.1,
+    0.8,
+    -1.5,
+    -0.1,
+    1.0,
+    -1.5,
+    0.1,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]

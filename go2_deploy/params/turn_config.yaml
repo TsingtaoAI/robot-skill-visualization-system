@@ -1,0 +1,59 @@
+# 绕圈走（Genesis go2_train_turn / go2_env，45-dim，FR/FL/RR/RL）
+# 训练指令固定 vx=0.3, vy=0, wz=0.6（半径 0.5m）
+# 观测：ang(3)+grav(3)+cmd(3)+dof(12)+vel(12)+act(12)，1-step latency
+# 与后空翻同一套位置 PD（scene_flat.xml）。训练 kp=20/kd=0.5 是 50Hz；
+# 部署电机 PD 是 500Hz，所以只改部署：kd=2.5 + 每拍 |Δaction| 限速（同 run/jump）。
+policy_name: "turn.pt"
+use_genesis: True
+dt: 0.02
+stand_kp: 60.0
+stand_kd: 5.0
+ctrl_kp: 20.0
+ctrl_kd: 2.5
+action_scale: 0.25
+lin_vel_scale: 2.0
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+cmd_lin_x_scale: 0.5
+cmd_lin_y_scale: 0.3
+cmd_ang_z_scale: 0.8
+clip_observations: 100.0
+clip_actions: 100.0
+action_rate_limit: 1.5
+num_obs: 45
+auto_cmd: True
+cmd_x: 0.3
+cmd_y: 0.0
+cmd_z: 0.6
+joystick_deadzone: 0.15
+startup_steps: 0
+# Genesis / Unitree order FR,FL,RR,RL
+stand_pos: [
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    0.8,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5,
+    0.0,
+    1.0,
+    -1.5
+]
+sit_pos: [
+    0.04,
+    1.3,
+    -2.87,
+    -0.02,
+    1.29,
+    -2.86,
+    -0.33,
+    1.27,
+    -2.81,
+    0.32,
+    1.28,
+    -2.87
+]
