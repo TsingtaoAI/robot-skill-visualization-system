@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEC 语音播报</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253943;font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif;background:#fff;padding:4px 2px}label{display:flex;align-items:center;gap:8px;margin:6px 0}input[type=checkbox]{accent-color:#147b72;width:16px;height:16px}textarea{width:100%;resize:vertical;border:1px solid #d6e1e2;border-radius:7px;padding:8px;font:inherit;height:63px}button{border:1px solid #d3dddd;background:#f7faf9;color:#23423e;border-radius:7px;padding:7px 10px;cursor:pointer;font:inherit}button.primary{background:#147b72;color:#fff;border-color:#147b72}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:8px;margin-top:7px}.hint{font-size:12px;color:#6e7c80;margin:5px 0}.status{font-size:12px;min-height:36px;margin-top:8px;overflow-wrap:anywhere}.error{color:#b84136}#recent{color:#65797c;font-size:11px;max-height:48px;overflow:auto}
+</style>
+<label><input type="checkbox" id="enabled">开启机器狗语音播报</label>
+<label><input type="checkbox" id="automatic">自动播报导航开始、到点和结束</label>
+<p class="hint">独立音频服务 · 关闭或停止播报不影响导航</p>
+<textarea id="text" maxlength="180" aria-label="试播内容">你好，SEC 语音播报已就绪。</textarea>
+<div class="actions"><button id="speak" class="primary" disabled>试播这句话</button><button id="stop">停止播报</button></div>
+<div class="status" id="status" role="status">正在连接语音服务…</div><div id="recent"></div>
+<script>
+(()=>{'use strict';const token=new URL(location.href).searchParams.get('token')||'',by=id=>document.getElementById(id);let busy=false,polling=false,message='',until=0;
+async function api(path,body){const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),4000);try{const r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'X-SEC-Token':token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:abort.signal});const d=await r.json();if(!r.ok)throw Error(d.error||'请求失败');return d}finally{clearTimeout(timer)}}
+function flash(text){message=text;until=Date.now()+5000;by('status').textContent=text}
+async function refresh(){if(polling||busy||document.hidden)return;polling=true;try{const s=await api('/api/status');by('enabled').checked=s.settings.enabled;by('automatic').checked=s.settings.auto_navigation;by('automatic').disabled=!s.settings.enabled;by('speak').disabled=!s.settings.enabled;by('status').className='status'+(s.error?' error':'');if(Date.now()>until)by('status').textContent=s.current?(s.current.phase==='playing'?'正在播放：':'正在合成：')+s.current.text:s.error||(!s.settings.enabled?'语音已关闭':s.observer_error||'语音就绪 · 待播 '+s.queued+' 条');const last=[...s.history].reverse().find(x=>['played','failed','cancelled','expired'].includes(x.status));by('recent').textContent=last?({played:'播放完成',failed:'播放失败',cancelled:'已取消',expired:'已过期'}[last.status]+' · '+last.text):''}catch(e){by('status').className='status error';by('status').textContent='语音服务未连接，不影响导航';by('speak').disabled=true}finally{polling=false}}
+async function action(path,body){if(busy)return;busy=true;try{await api(path,body);flash(path==='/api/stop'?'已取消当前和排队播报':path==='/api/say'?'已加入播报队列':'设置已保存')}catch(e){flash(e.message)}finally{busy=false;refresh()}}
+by('enabled').onchange=()=>action('/api/settings',{enabled:by('enabled').checked});by('automatic').onchange=()=>action('/api/settings',{auto_navigation:by('automatic').checked});by('speak').onclick=()=>action('/api/say',{text:by('text').value,id:crypto.randomUUID?crypto.randomUUID():String(Date.now())});by('stop').onclick=()=>action('/api/stop',{});refresh();setInterval(refresh,1500);document.addEventListener('visibilitychange',refresh);
+})();
+</script></html>

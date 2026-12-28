@@ -1,0 +1,1 @@
+"""Independent scene inspection sidecar."""

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <title>原生雷达三维预览 · Go2 Studio</title>
+ <link rel="stylesheet" href="/style.css?token=__TOKEN__">
+</head>
+<body>
+ <header class="page-heading">
+  <div><p class="eyebrow">GO2 STUDIO · 雷达</p><h1>原生雷达三维预览</h1><p id="sourceCaption" class="subtitle">等待数据来源 · 非导航地图</p></div>
+  <a id="returnConsole" class="back-link" href="#">返回工作台 ↗</a>
+ </header>
+ <main>
+  <section class="viewer" aria-label="三维点云">
+   <div class="view-toolbar">
+    <div class="segmented" role="group" aria-label="查看角度">
+     <button id="view3d" class="selected" type="button" aria-pressed="true">三维</button>
+     <button id="viewTop" type="button" aria-pressed="false">俯视</button>
+    </div>
+    <button id="fitView" class="quiet" type="button">适应窗口</button>
+    <label class="accumulation">显示方式<select id="accumulation" aria-describedby="accumulationNote" disabled><option value="0">单帧</option><option value="0.5">0.5 秒叠加</option><option value="1" selected>1 秒叠加</option></select></label>
+   </div>
+   <div class="canvas-wrap">
+    <canvas id="cloudCanvas" aria-label="雷达点云，拖动旋转，滚轮缩放" tabindex="0"></canvas>
+    <div id="placeholder" class="placeholder"><div><strong>雷达预览已暂停</strong><p>点击“开始预览”查看周围的三维结构。</p></div></div>
+    <span class="view-label" id="viewLabel">三维视角</span>
+    <div class="axis-legend" aria-label="坐标轴参考"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span><small>轴向参考 · 每段 1 米</small></div>
+   </div>
+   <div class="view-foot"><span>拖动旋转 · 滚轮缩放 · 双击适应</span><span id="sampleNote">等待雷达数据</span></div>
+  </section>
+  <aside>
+   <section class="card">
+    <div class="status-line"><i id="statusDot" class="dot"></i><strong id="streamState" role="status">预览未开启</strong></div>
+    <p id="message" class="message">仅接收雷达数据，不启动扫图或导航。</p>
+    <div class="actions"><button id="startPreview" class="primary" type="button">开始预览</button><button id="pausePreview" class="secondary" type="button" disabled>暂停预览</button></div>
+   </section>
+   <section class="card metrics" aria-label="数据更新情况">
+    <h2>数据更新</h2>
+    <dl>
+     <div><dt>雷达源更新</dt><dd><span id="sourceHz">—</span><small>Hz</small></dd></div>
+     <div><dt>页面接收</dt><dd><span id="receiveHz">—</span><small>帧/秒</small></dd></div>
+     <div><dt>参与绘制</dt><dd><span id="pointCount">0</span><small>点</small></dd></div>
+     <div><dt>接收后年龄</dt><dd><span id="frameAge">—</span><small>秒</small></dd></div>
+    </dl>
+    <p class="help">点数是提交绘制的样本数，叠加时包含多帧，不代表独立环境点或可见像素数。帧率统计新数据，不统计重绘。年龄包含接收和传输过程，不代表精确的激光采样延迟。</p>
+   </section>
+   <section class="card notes">
+    <h2>如何看这幅图</h2>
+    <p id="sourceDescription">正在等待点云来源；此视图不代表导航地图定位结果。</p>
+    <p id="accumulationNote">去畸变点云默认叠加 1 秒；原始雷达点云仅显示单帧，收到数据后确定显示方式。</p>
+    <p>这里不绘制未经时间配对的机器狗箭头。</p>
+    <p>切换到其他标签页会暂停拉取，返回后等待新数据；无人查看时后台自动释放采集。</p>
+   </section>
+  </aside>
+ </main>
+ <script src="/view.js?token=__TOKEN__"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Go2 Studio  /  v1.0.0-rc.1  /  COMPACT EDITION
+
+Open START_HERE.html for the illustrated guide, or read README.md.
+Go2-Studio-Field-Guide.pdf is a five-page introduction.
+
+Extract the whole ZIP. Before local configuration, open a terminal in the
+Go2-Studio folder and run the verification command for your operating system.
+
+  Windows     py -3 -B ops/verify_delivery.py
+  Linux       python3 -B ops/verify_delivery.py
+
+This edition includes all 18 application features, the vision models and
+engines, the Jetson application runtime and 35 workstation and speech wheels.
+Leave the inner ZIP intact. Use ops/assets.py as shown in docs/INSTALLATION.md.
+
+Default for following    Use the compatible Jetson system inference libraries.
+Optional                 Go2-Studio-v1.0.0-rc.1-jetson-libs.zip
+                         Private copies of 11 runtime libraries for following.
+
+Read docs/INSTALLATION.md for the JetPack, ROS, SDK, driver, site and voice
+requirements. Supply the approved Chinese voice model separately. Keep site
+access keys and visitor records local. See docs/FIELD_CHECKS.md before use.
+Field acceptance on the receiving robot is pending.

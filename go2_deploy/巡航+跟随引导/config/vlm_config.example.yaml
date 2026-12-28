@@ -1,0 +1,4 @@
+# Inspection uses a native multimodal endpoint. Supply credentials in the local UI only.
+vlm:
+  base_url: "https://dashscope.aliyuncs.com/api/v1"
+  model: "qwen3.8-flash"

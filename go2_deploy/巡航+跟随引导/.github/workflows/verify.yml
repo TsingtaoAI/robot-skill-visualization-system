@@ -1,0 +1,40 @@
+name: Offline verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  workstation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python ops/check_tree.py
+      - run: python -m pip install --require-hashes -r requirements-workstation.lock
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm test
+      - run: |
+          bash -n ops/build_native.sh
+          bash -n follower/install.sh
+          bash -n follower/check.sh
+          g++ -std=c++17 sec_person/robot/test_depth_quality.cpp -o "$RUNNER_TEMP/depth"
+          "$RUNNER_TEMP/depth"
+      - run: python ops/verify.py --suite current
+      - run: python -m unittest discover -s follower/robot -p 'test*.py'
+      - name: Historical expectations (recorded separately from current version)
+        id: historical
+        continue-on-error: true
+        run: python ops/verify.py --suite historical
+      - if: steps.historical.outcome == 'failure'
+        run: echo "::warning::Historical checks failed. See docs/ACCEPTANCE.md before field acceptance."

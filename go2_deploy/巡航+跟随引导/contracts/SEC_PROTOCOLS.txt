@@ -1,0 +1,73 @@
+SEC 现行接口边界（工程化v2；不改变协议）
+
+1. 浏览器与控制台
+原HTTP路径、方法、JSON字段和中文错误信息保留。GET可用URL token或X-SEC-Token；写操作要求头部令牌并检查Origin。
+写入JSON必须为对象、长度1至256000字节；DELETE也沿用原JSON对象要求。地图/航点revision是防止旧页面覆盖新编辑的版本，不是定位可信度。
+ConsoleApi返回Response；HTTP适配器编码响应。导航、定位、扫图判断仍在原业务服务中。
+
+2. 导航与机载文件协议
+控制台向当前SEC会话requests目录原子提交带id和kind的请求；responses按同一id返回。
+session_id识别定位会话；run_id识别一次运动任务；plan_id与航点revision识别本次预览依据。
+运动租约以新浏览器接收事件为依据；状态轮询、相机、VLM或语音不能自行给机器人续运动租约。
+独立nav_gate继续拥有实际运动门控；本轮没有新增SDK Move调用或第二个控制循环。
+
+3. 坐标和时间
+地图/航点x、y单位米，yaw单位弧度，属于map坐标；odom为连续里程计坐标，不能直接与map坐标相减。
+ROS source_stamp用于传感器对齐；wall_time用于同一主机内的状态时间及日志；不同主机的wall_time不能直接相减判断新鲜度。monotonic仅用于所在主机的持续时长和租约判断。
+导航状态由Go2计算源文件年龄，工作站叠加SSH耗时和本机等待时间，浏览器再叠加HTTP耗时及本地等待时间。telemetry_age_s是时长而非跨设备时间戳；缓存恢复或无有效年龄时保持未就绪。
+工作站和机器狗的monotonic不能直接相减；原HeartbeatRelay时钟换算与超时判断保持。
+
+2026-10-21 状态证据补充：
+navigation.status_evidence 包含 source(cache/robot/none)、freshness(fresh/stale/unverified/invalidated/none)、reason、age_s、session_id、robot_boot_id、remote_root。
+只有程序目录、会话、启动编号和源年龄同时可核实时才为fresh；API保持媒体既有5秒新鲜度上限，页面仍采用既有3秒导航显示上限。均不调整运动租约或心跳超时。
+未核实状态返回state=unknown、motion_enabled=null、ready=null，移除当前wall_time；last_known保留明确标记的历史state/message/wall_time/motion_enabled。其它几何字段仅为最后一帧，须先核实status_evidence和年龄才可作为实时依据。
+current.active表示工作台保留的会话，不能单独证明任务正在运行。未知状态不等于停车；stop接口旧stopped字段只是请求完成，不能作为物理停止证明。
+connection_age_s用本地单调时钟计算；connected只说明SSH探针结果，不能证明导航数据或定位可用。mapping_status_evidence对建图来源、启动编号和年龄作同类标记。
+旧缓存缺少启动编号时不自动补成当前启动编号；须结束旧定位并明确重新启动。页面刷新、重连和状态核实均不得自动创建运动任务。
+
+4. 导航任务转换的唯一所有者
+MissionContext集中保存原main共享状态；nav_runtime保留唯一控制循环及原分支优先级。
+mission_transitions.stop：先提交停车意图，再取消转向/观察/恢复和控制器句柄，最后清除运动任务状态。
+begin_arrival：同一租约下提交零速度，保留原动作结果并取消控制器，进入原到点复核。
+start_heading：零速度后取消路径动作，保留旧动作结果，由现有TerminalSpin管理最终朝向。
+start_observation：记录本次观察标识，零速度并取消路径动作，进入现有三张环拍。
+next_patrol_leg：先检查必要观察，再推进航点；取消旧动作并通过原恢复协调器规划下一段。
+Nav2Actions只构造原ROS消息和服务调用；不新增重试、执行器、运动所有者或控制参数。
+
+5. 观察与媒体
+settings包含enabled/shots/revision；health是观察服务健康信号，不是运动租约。
+ack只允许当前session/run/observation/phase/view_index匹配时写入；过期VLM或拍照结果不能推进新任务。
+相机仍读取停稳请求之后的两张新预览帧；received_at是预览接收时间，不是精确曝光时间。
+默认三张环拍与历史六张设置兼容；三张照片不保证经标定的无缝360度覆盖。
+ObservationRecords负责照片档案与永久删除，服务层保留忙碌检查。删除照片不创建备份；地图删除沿用原归档行为。
+VLM返回描述，不持有机器人运动接口；Speech/Camera/Observation使用独立HTTP边界与线程。
+
+6. 生命周期和发布
+WorkerGroup只管理已有工作线程，start幂等；close使用原停止事件和有限等待，返回尚未退出的线程名，关闭实例不能重启。
+构造Robot/Navigation/Camera仍兼容旧autostart=True；现行入口用autostart=False然后显式启动。
+服务关闭不等于发送导航停止指令，原浏览器租约和独立机载守护继续生效；关闭过程不自动重启或恢复任务。
+源码构建与部署、服务启动、实机验收分别记录。代码回退只恢复受管源码，不能回退或恢复用户已删除的数据。
+
+2026-10-21 通信暂停任务衔接候选协议：
+行进中 network_wait 自动复核最长 120 秒，超时转 network_hold；motion_enabled=true 在此表示任务仍被保留，不表示正在行走。
+network_recovery 增加 pause_id/manual_required/remaining_s。人工 POST /api/navigation/resume 需精确绑定 session/map/run/plan/revision/pause；只开启新复核窗口，通过后才重新规划。
+人工停止和旧启动编号使恢复请求失效；不支持进程重启续接。环拍原 20 秒通信恢复和 150 秒总时限保持。详细边界见 docs/task_continuity_20261021.txt。
+
+2026-10-21 工作台显示刷新候选协议：
+GET /api/navigation/display 返回只供地图绘制的 available/packet/age_s；packet包含session_id/map_id/boot_id、map坐标pose/xy、源时间戳与分层年龄。
+显示缓存不得替换导航状态或参与启动、续行、心跳和环拍判断。旧机载不支持时保持原状态协议；源帧、身份或年龄未知时不能伪造实时更新。
+显示总年龄上限1.5秒；完整状态仍保持既有证据/运动规则。详细边界见 docs/display_refresh_20261021.txt。
+
+2026-10-21 现场故障修复候选（安装状态以部署报告为准）：
+本次经用户要求增加观察新鲜度约束，覆盖前述“均不调整运动租约”的历史范围：心跳请求携带 view_fresh，浏览器与服务器均需持有同一任务的新鲜完整状态；现有租约截止时间同时受完整状态 3 秒有效期约束。显示快通道不能替代完整状态证据。
+只有完整状态与浏览器恢复后才可续发租约；原机载停车、通信复核续行、人工停止和启动编号限制保持，不新增运动所有者。
+沿途新鲜代价地图持续占用前方路径、里程计 3 秒无足够平移且至少三个新地图样本时，复用 MotionProgress 与 ControllerRecovery：先零速度、取消旧动作，等待旧动作结果后重规划；沿用每段最多 3 次 / 20 秒恢复预算。
+定位复核、终点转向、观察环拍和任务切点不触发该遇障分支；未知栅格不能据此放行。Nav2 碰撞检查、速度与距离参数保持。
+相机改为协议 2 按需取最新帧；环拍显式请求原 960px / 75 质量。过期画面拒绝返回；无法取得新鲜照片时报告失败，不用旧图替代。
+离线测试不能证明真人绕行、实机停距或环拍完成；需现场验证。
+
+2026-10-26 官方接口适配补充：
+版本、返回值、坐标与数据新鲜度的详细契约见 contracts/UNITREE_INTERFACES.txt。
+只读版本诊断不授予运动许可；原 motion_preflight 的启动编号/MCF 判断不变。
+Camera pull-preview 协议 2 增加可选 backend/age_origin 证据；默认 sdk_snapshot，可选 unitree_udp。新后端要求匹配的来源证据，错误不静默回退；现有 SDK 后端兼容旧端缺省元数据。
+外部 HTTP 路径、最大预览频率、照片尺寸/质量及环拍停稳后两张新帧要求保持。

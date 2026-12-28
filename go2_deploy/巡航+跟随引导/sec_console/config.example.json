@@ -1,0 +1,14 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8902,
+  "public_host": "127.0.0.1",
+  "data_dir": "data",
+  "import_dirs": [],
+  "robot": {
+    "ssh_host": "sec-go2",
+    "remote_root": "/home/unitree/nav_thesis_sec/slam2d_ws"
+  },
+  "clock_sync": {
+    "enabled": false
+  }
+}

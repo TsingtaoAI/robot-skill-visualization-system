@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/follower/** -text
+*.png binary
+*.jpg binary
+*.zip binary

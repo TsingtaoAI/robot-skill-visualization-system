@@ -1,0 +1,15 @@
+{
+  "camera_serial": "",
+  "extrinsic": {
+    "forward_m": 0.3,
+    "left_m": 0.0,
+    "up_m": 0.07291,
+    "roll_rad": 0.00457,
+    "pitch_rad": 0.0188,
+    "yaw_rad": 0.0,
+    "provisional": true
+  },
+  "motion_enabled": false,
+  "follow_distance_m": 2.0,
+  "max_fps": 10
+}

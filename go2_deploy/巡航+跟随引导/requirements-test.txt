@@ -1,0 +1,6 @@
+# Linux x86_64, Python 3.11. Robot-specific code is tested with synthetic data.
+numpy==1.26.4
+scipy==1.15.3
+Pillow==11.2.1
+PyYAML==6.0.2
+requests==2.32.5

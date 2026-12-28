@@ -1,0 +1,13 @@
+{
+  "libnvinfer.so.8": "4536788450d9a11f98701aa05021116ef13efd99f9318a03c01a2bc014d1c6ca",
+  "libcudnn.so.8": "08005c522aa4718df558bb625f0214cb5c0dfd92b6b93dcc3b44c3f5c7732f53",
+  "libcudnn_ops_infer.so.8": "becc60ae2500e901fce52735bb1f9e71348247421dd739cb450a9a6793223e4e",
+  "libcudnn_cnn_infer.so.8": "fca05bc93c35efe6a14cae6eee3c095c62d454813d6b622825a8a0932411e302",
+  "libtbbmalloc.so.2": "0292895882b033c97e7fb61daeb05163fd000368b11d2499e7ef3e9340702f17",
+  "libcudart.so.11.0": "6ca38be1cc6fa0b8ddad0313eea2a4483be27d2e8474437f9f7b7a536b7197a2",
+  "libcudla.so.1": "8cf4b7f9b2ca2227337d4fbd6c7253d689c57c25ba92a3c774ad41ace89cecc8",
+  "libnvrtc.so.11.2": "7c7201d5538eb0dbdf45d8ee6e5dd42b688ad9bf60ebbb73bfcc0c6a9823db17",
+  "libnvrtc-builtins.so.11.4": "55b71408e2eee379bb6976a5b9df5ef7108c3112be63ee9cf8226b2e59c6d600",
+  "libcublas.so.11": "6c7e2685e3ca8bf66b776e7c5eabe4dc762b4ee50c5912ccf4d9736d024dc09f",
+  "libcublasLt.so.11": "1d59a97569a4b727a2a1969e451107716ebe4b11d4868780d04cf20d9b73b69c"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "go2-robot",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "scripts": { "test": "node ops/web_tests.cjs" },
+  "devDependencies": { "jsdom": "30.1.3" }
+}

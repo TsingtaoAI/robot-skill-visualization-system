@@ -1,0 +1,1 @@
+{"symbol_prefix": "ocp_opf_body_ibvs_d1638340", "horizon_steps": 100, "dt_s": 0.02, "velocity_limit_mps": 0.8, "yaw_limit_rps": 0.8, "goal_distance_m": 2.0, "camera": [605.2556762695312, 333.05926513671875, 640]}

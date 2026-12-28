@@ -1,0 +1,17 @@
+[Unit]
+Description=Go2 local guest observation socket
+[Service]
+Type=simple
+WorkingDirectory=/home/unitree/nav_thesis_sec/person_runtime/onboard_code
+Environment=PYTHONPATH=/home/unitree/nav_thesis_sec/person_runtime/onboard_code
+Environment=LD_LIBRARY_PATH=/usr/local/cuda/lib64
+EnvironmentFile=/home/unitree/nav_thesis_sec/person_runtime/camera.env
+ExecStart=/usr/bin/python3 -B -m sec_person.onboard --runtime /home/unitree/nav_thesis_sec/person_runtime --serial $GO2_SERIAL
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=12
+KillMode=control-group
+UMask=0077
+[Install]
+WantedBy=default.target
+

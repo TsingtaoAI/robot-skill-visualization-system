@@ -1,0 +1,110 @@
+官方接口适配与版本契约 v1
+适用项目：nav_thesis；制定日期：2026-10-26
+
+1. 目的与责任边界
+
+沿用 ENGINEERING.txt 和 SEC_PROTOCOLS.txt，不新建控制框架。官方服务负责其已支持的底层能力；业务层负责巡航队列、用户终止、任务身份、环拍与人物身份。通用规划继续复用 Nav2。
+适配层只能转换数据、返回值和已明确的协议差异，不拥有第二套任务状态机、运动循环、自动恢复或重试预算。
+nav_gate 是现有运动执行出口。视觉识别、视频、UWB、诊断和三维显示不得自行创建运动控制客户端并发送运动指令。诊断中允许构造无 lease 的客户端进行明确的只读查询。
+每次删除一个现有判定，必须先说明它约束的故障由谁接管，并有对应测试；不能因官方存在同名接口就认定它重复。
+
+2. 五层证据，不得相互替代
+
+文档：记录官方页面、更新时间和查阅日期；文档示例不等于本机支持。
+SDK：记录语言、发行包版本、实际公开方法与依赖；存在 API 常量不等于存在公开包装方法。
+固件服务：记录服务端 API、服务状态、模式、返回码及读取时刻；服务存在不等于产生有效数据。
+业务适配：明确输入输出、单位、坐标、时效、取消、错误、资源退出和兼容策略。
+现场行为：单独记录实机验收；离线测试、API 返回成功、服务启动均不等于到点、停车或避障有效。
+
+源码、安装文件、运行进程和现场行为分别取证；Git HEAD 不能代表带未提交改动的工作目录。
+当前候选源自 2026-10-26 重新读取的 Ubuntu 主项目 314 个受管文件；变更与验证记录另见 docs/official_adaptation_20261026.txt。
+10 月 16 日当晚存在多个历史版本；历史成功导航与环拍是行为参照，不能用一个日期代替精确版本。
+
+3. 当前观测画像与版本规则
+
+机器可读观测契约：engineering/unitree_contract.json。它记录已核验范围，不自动放行运动。
+Python 发行包 unitree-sdk2py 1.0.1；依赖声明 cyclonedds==0.10.2；发行包版本不是整机固件版本。
+2026-10-26 只读观测：
+  sport：客户端/服务端 1.0.0.1 / 1.0.0.1。
+  robot_state：1.0.0.1 / 1.0.0.2，ServiceList 实际成功。
+  motion_switcher：1.0.0.1 / 1.0.0.1，CheckMode 返回 mcf。
+  obstacles_avoid：1.0.0.2 / 1.0.0.2，SwitchGet 返回 true。
+此画像不覆盖整机固件号、雷达具体型号或 C++ 二进制构建来源；这些字段保持未知，不填推测值。
+
+不能要求所有客户端与服务端版本字符串相等；已观测的 robot_state 差异就是一个反例。
+不能只根据 SDK 包版本判定功能：本机 MotionSwitcher 缺少 GetSilent/SetSilent 公开方法；SportClient 缺少 TrajectoryFollow/MoveToPos。
+未知版本、缺少方法、查询非零返回、抛异常、数据无效、数据过期分别记录；未知不是 false，也不是“机器人已停止”。
+版本变化先重新执行只读诊断和适配测试，再决定是否纳入支持画像；不自动升级依赖、切换模式或修改服务开关。
+本轮契约与诊断用于开发和发布前检查，既有 motion_preflight 的启动编号/MCF 判断保持。完整服务查询不插入心跳或控制循环。
+
+4. 返回值与动作完成
+
+Move 的已安装实现是 _CallNoReply。返回 0 只代表调用路径报告成功，不能据此确认机身执行、到达或停止。
+StopMove/StandUp 的 RPC 返回也不能替代姿态、速度或动作完成反馈。
+运动来源的所有权、人工接管、指令 TTL、停止与取消顺序仍由现有控制链路维持。
+SDK lease 和浏览器运动许可语义不同；不以名字相近为由合并或删除。
+Motion V2 的 error_code 不能套用旧固件的错误码解释；沿用已有、明确记录的状态解释，未知值不能被包装为“健康”。
+禁止为补缺失公开方法而默认调用 SDK 私有 _Call、猜测 API 编号或切换固件服务。
+
+5. 数据坐标、时间与视频
+
+map、odom、base 和传感器坐标必须明确；单位统一米、弧度、秒。所有转换注明方向与时间，不能直接把相对 UWB 观测当成地图位置。
+数据源时间用于同一已定义时钟域的配对；本机 monotonic 用于持续时长。不同主机 wall_time/monotonic 不直接相减。
+Jetson 在本轮审查中自报日期与工作站不同。取证保留各自时间及本地耗时，不自动校时，也不把旧日期当成旧数据的唯一依据。
+
+视频适配保持 pull-preview 协议 2、原 HTTP 路径、一个最新帧槽、请求/序号配对及过期拒绝。
+默认 sdk_snapshot 继续使用 VideoClient.GetImageSample；unitree_udp 为显式选择的候选连续视频后端。
+连续流按官方 UDP H.264 接口接收；依赖只在选中该后端时加载，失败明确报告，不静默改用其他来源。
+新后端区分解码接收时间、流水线时间与相机曝光时间；接收年龄绝不标成精确曝光延迟。
+预览仍上限 10 Hz，640px/JPEG55；环拍仍 960px/JPEG75，并保留停稳后两张新帧的要求。
+官方文档的 15 Hz 是其图传说明，不代表工作台当前实测帧率。启用新后端前要验证静态环拍清晰度、帧新鲜度、资源退出与丢流恢复。
+
+6. 模块迁移顺序与退出条件
+
+阶段 A：版本与能力记录。
+  复用既有工程验证入口，加只读、显式执行的诊断工具和观测契约。
+  完成条件：无 SDK/未知方法/查询失败均可解释，诊断不调用运动、切换或服务写接口。
+
+阶段 B：Camera 视频后端。
+  对外保持 Camera 与照片协议；在内部提供官方连续流来源。
+  默认不切换。验证旧路径回归、新源接收/新鲜度/清理、双后端照片质量与 CPU/码率/帧率后，再决定部署和默认值。
+  切回 sdk_snapshot 是配置级回退；涉及机器人 capture.py 和工作站 service.py 时必须成套版本匹配。
+
+阶段 C：雷达三维显示。
+  在已有显示边界读取官方数据；导航点云、二维 scan、AMCL 和地图契约保持。
+  先测源频率、点数、坐标与浏览器负载。显示更密不作为定位更准的证据。
+
+阶段 D：运动/避障能力复用。
+  先核对 SportClient 与已运行 obstacles_avoid 的实际关系。
+  UseRemoteCommandFromApi 涉及控制来源，不能作为通用初始化默认调用。
+  在停车、遥控接管、超时、取消和完成反馈均得到验证后，才替换 nav_gate 内的相应适配，不增第二出口。
+
+阶段 E：定位/规划与任务协调。
+  原生 unitree_lidar_slam 服务与公开的增强雷达 SLAM 接口不能直接等同。先核实原生雷达适用范围、保存地图、重定位、目标、取消、反馈等完整业务契约。
+  条件不足时继续 Nav2/AMCL；可独立合并 nav_runtime 内重复的决策，但保留任务身份、停止、时效和环拍完成依据。
+
+人物识别/跟随沿用独立感知与统一运动出口。UWB 可提供相对目标观测；当前不据此承诺无地图全局定位，也不自动开启官方伴随。
+
+7. 专业开发流程（每次模块变更均执行）
+
+第 1 步：写可观察的目标与验收场景，列出需要保留的行为，例如原三张环拍和手动终止。
+第 2 步：核对官方文档、本机 SDK、服务与数据，填写证据；先证明能用，再设计调用。
+第 3 步：确定唯一职责和接口契约，选择最小可替换边界；写明删除/合并项及责任承接者。
+第 4 步：记录受管源码哈希与候选目录，保留回退文件；配置、地图、照片、模型及环境不混入源码包。
+第 5 步：实现候选，异常明确向上报告；不要为同一个故障叠加另一套重试或恢复状态机。
+第 6 步：运行模块测试和 tools/sec_verify.py --frontend，记录源码哈希、命令、结果和未验证项。
+第 7 步：对新接口做有界、只读或静态台架验证，测量资源与时间；不把静态成功写成运动验收。
+第 8 步：审查差异与回退；部署、服务启动、静态验收、低速现场验收分开记录，并遵循当前任务授权。
+第 9 步：观察约定场景通过后再改变默认后端；删除废弃实现须有回退包及行为等价证据，避免长期并行两套业务。
+
+8. 官方依据
+
+软件接口总览：https://support.unitree.com/home/zh/developer/Software_Interface_Services
+运控 V2：https://support.unitree.com/home/zh/developer/Motion_Services_Interface_V2.0
+设备状态：https://support.unitree.com/home/zh/developer/RobotStateClient
+模式切换：https://support.unitree.com/home/zh/developer/Motion%20Switcher%20Service%20Interface
+避障：https://support.unitree.com/home/zh/developer/ObstaclesAvoidClient
+多媒体：https://support.unitree.com/home/zh/developer/Multimedia_Services
+雷达：https://support.unitree.com/home/zh/developer/LiDAR_service
+SLAM 适用说明：https://support.unitree.com/home/zh/developer/SLAM%20Application
+2026-10-26 审查证据位于 D:/chatgpt/audits/unitree_architecture_20261026；53 项文档的来源/更新时间见 official_docs/download_manifest.json，19 项软件服务逐项核对见 interface_crosscheck。

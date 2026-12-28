@@ -1,0 +1,12 @@
+{
+  "bind": "127.0.0.1",
+  "public_host": "127.0.0.1",
+  "robot": {
+    "ssh_host": "sec-go2",
+    "remote_root": "/home/unitree/nav_thesis_sec/slam2d_ws"
+  },
+  "token_file": "sec_console/data/access_token.json",
+  "port": 8904,
+  "console_port": 8902,
+  "tts_port": 8906
+}

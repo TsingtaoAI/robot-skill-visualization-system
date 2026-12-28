@@ -1,0 +1,72 @@
+// Offline DOM tests. No network, camera, or actuation.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+async function run() {
+ const dom=new JSDOM(fs.readFileSync(path.join(__dirname,'web/panel.html'),'utf8'),{url:'http://localhost:8910/?token=fixture',runScripts:'outside-only',pretendToBeVisual:true});
+ const w=dom.window,calls=[],timers=[],intervals=[];let now=0;
+ Object.defineProperty(w.performance,'now',{value:()=>now});
+ w.setTimeout=f=>{timers.push(f);return timers.length;};w.clearTimeout=()=>{};
+ w.setInterval=f=>{intervals.push(f);return intervals.length;};
+ const strokes=[];w.HTMLCanvasElement.prototype.getContext=()=>({drawImage(){},strokeRect(){strokes.push(this.strokeStyle);},fillRect(){},fillText(){},measureText(){return {width:100};}});
+ w.createImageBitmap=async()=>({close(){}});w.AbortController=AbortController;
+ const frame={frame_id:'exact-display-frame',inference_ms:20,detections:[{id:7,box:[20,30,180,400],confidence:.9,distance_m:1.8}]};
+ let status={phase:'running',source:'front_native',fresh:true,frame,fps:10,target:null,identity_available:true,identity_matching:false};
+ w.fetch=async(url,opts={})=>{
+  calls.push([url,opts]);
+  if(url==='/api/status')return {ok:true,json:async()=>status};
+  if(url.startsWith('/api/frame?'))return {ok:true,blob:async()=>new Blob(['fixture'])};
+  if(url==='/api/follow-preview') {
+   status.follow_preview={enabled:JSON.parse(opts.body).enabled,valid_for_ms:230,reason:'建议缓慢前进',distance_m:3,bearing_deg:0,proposed_forward_mps:.15,proposed_yaw_rps:0};
+   return {ok:true,json:async()=>({follow_preview:status.follow_preview})};
+  }
+  return {ok:true,json:async()=>({target:{id:'a',label:'目标',updated_at:1,views:{front:{}}}})};
+ };
+ w.eval(fs.readFileSync(path.join(__dirname,'web/panel.js'),'utf8'));
+ await new Promise(resolve=>setImmediate(resolve));
+ assert(!calls.some(([u])=>u==='/api/start'),'opening must not start capture');
+ assert.equal(w.document.querySelectorAll('#people button').length,0,'normal reception must not expose enrollment');
+ w.document.getElementById('capture-guest').click();
+ for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));
+ await timers.findLast(f=>f.name==='loop')();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(w.document.querySelectorAll('#people button').length,1,w.document.getElementById('status').textContent);
+ assert(w.document.getElementById('placeholder').hidden);
+ w.document.querySelector('#people button').click();
+ await new Promise(resolve=>setImmediate(resolve));
+ const request=calls.find(([u])=>u==='/api/enroll');assert(request);
+ assert.equal(JSON.parse(request[1].body).frame_id,'exact-display-frame');
+ assert.equal(JSON.parse(request[1].body).detection_id,7);
+ assert.equal(request[1].headers['X-SEC-Token'],'fixture');
+ assert.equal(w.document.querySelectorAll('#samples img').length,1);
+ status.target={id:'a',label:'目标',updated_at:1,views:{front:{}}};
+ await timers.findLast(f=>f.name==='loop')();await new Promise(resolve=>setImmediate(resolve));
+ assert(!w.document.getElementById('identity-start').disabled);
+ w.document.getElementById('identity-start').click();await new Promise(resolve=>setImmediate(resolve));
+ const identityRequest=calls.find(([u])=>u==='/api/identity');assert(identityRequest);
+ assert.deepEqual(JSON.parse(identityRequest[1].body),{enabled:true});
+ status={...status,identity_matching:true,frame:{...frame,frame_id:'recognized-frame',identity:{state:'matched',target_detection_id:7,similarity:.93}}};
+ await timers.findLast(f=>f.name==='loop')();await new Promise(resolve=>setImmediate(resolve));
+ assert(strokes.includes('#25d6a2'),'confirmed target gets green box');
+ assert.equal(w.document.querySelectorAll('#people button').length,0,'matching mode cannot overwrite samples');
+ assert(w.document.getElementById('identity-status').textContent.includes('已匹配'));
+ assert(!calls.some(([u])=>u==='/api/follow-preview'),'page must not enable preview automatically');
+ status.source='depth';await timers.findLast(f=>f.name==='loop')();await new Promise(resolve=>setImmediate(resolve));
+ w.document.getElementById('preview-start').click();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(JSON.parse(calls.find(([u])=>u==='/api/follow-preview')[1].body).enabled,true);
+ assert(w.document.getElementById('preview-status').textContent.includes('建议缓慢前进'));
+ assert(w.document.getElementById('preview-values').textContent.includes('0.15'));
+ now=240;intervals.forEach(f=>f());
+ assert(w.document.getElementById('preview-status').textContent.includes('过期'));
+ assert(!w.document.getElementById('preview-values').textContent.includes('0.15'),'expired recommendation disappears independently of video');
+ w.document.getElementById('preview-stop').click();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(JSON.parse(calls.filter(([u])=>u==='/api/follow-preview').at(-1)[1].body).enabled,false);
+ assert(w.document.getElementById('preview-status').textContent.includes('未开启'));
+ now=1600;intervals.forEach(f=>f());
+ assert(!w.document.getElementById('placeholder').hidden);
+ assert.equal(w.document.querySelectorAll('#people button').length,0);
+ assert(!w.document.getElementById('identity-status').textContent.includes('已匹配'),'expired target must disappear');
+ assert(!calls.some(([u])=>/navigation|move|stand|cmd_vel/.test(u)));
+ dom.window.close();console.log('PASS person UI: explicit identity/preview, frame enrollment, match, proposal expiry/stop, no motion API');
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

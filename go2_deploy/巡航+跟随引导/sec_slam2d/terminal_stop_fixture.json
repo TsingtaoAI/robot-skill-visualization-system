@@ -1,0 +1,75 @@
+{
+  "map_pose": [
+    1.2704941528410065,
+    0.42960072695921475,
+    0.9901179204021571
+  ],
+  "odom_pose": [
+    -3.150864685108074,
+    0.953643701421182,
+    2.4450931624071424
+  ],
+  "localization": {
+    "backend": "AMCL",
+    "mode": "manual",
+    "initialized": true,
+    "ready": true,
+    "fresh": true,
+    "pose_stamp": 1785568501.7228515,
+    "pose_age_s": 0.44984699999986333,
+    "particles_age_s": 0.4185890200005815,
+    "message": "定位候选已集中",
+    "std_xy_m": 0.028286515247465453,
+    "std_yaw_deg": 0.2819623600267172,
+    "particles": {
+      "concentrated": true,
+      "count": 1001,
+      "fraction": 1.0,
+      "xy90_m": 0.04313531217012009,
+      "yaw90_deg": 0.39500234731557493
+    }
+  },
+  "alignment": {
+    "ready": false,
+    "points": 260,
+    "ratio": 0.34615384615384615,
+    "median_m": 0.88600227053593,
+    "model": "occlusion_weighted_v2",
+    "raw_ratio": 0.34615384615384615,
+    "raw_median_m": 0.88600227053593,
+    "eligible_points": 260,
+    "support_points": 90,
+    "support_sectors": 4,
+    "excluded_points": 0,
+    "occluded_fraction": 0.0,
+    "occlusion_candidate_fraction": 0.6384615384615384,
+    "occlusion_applied": false,
+    "exclusion_allowed": true,
+    "tracking_structure": {
+      "ready": true,
+      "retained_points": 94,
+      "matched_points": 90,
+      "ratio": 0.9574468085106383,
+      "median_m": 0.0,
+      "support_sectors": 4,
+      "minor_spread_m": 1.2791317777164923,
+      "foreground_points": 166,
+      "reason": "未遮挡固定结构吻合"
+    },
+    "effective_points": 260.0,
+    "occlusion_weight_removed": 0.0,
+    "occlusion_budget_fraction": 0.4,
+    "occlusion_note": "稳定结构支持不足，保留完整评分",
+    "geometry_ready": false,
+    "reason": "结构匹配 34.6%，低于 65%（原始匹配 34.6%）",
+    "evaluated_wall_time": 1792487472.545426,
+    "evaluation_ms": 19.332398000187823,
+    "score_age_s": 0.2586207389831543,
+    "score_scan_stamp": 1785568501.917842,
+    "score_tf_stamp": 1785568502.117842,
+    "score_fresh": true,
+    "sensor_ready": true,
+    "scan_ready": false,
+    "tracking_ready": false
+  }
+}

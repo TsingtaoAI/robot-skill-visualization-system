@@ -1,0 +1,319 @@
+{
+  "version": "1.11",
+  "coordinates": {
+    "frame": "map",
+    "units": "meters",
+    "yaw": "radians, counterclockwise from map +X",
+    "grid_origin": "bottom-left",
+    "display_origin": "top-left; invert Y for rendering"
+  },
+  "authentication": {
+    "read": "X-SEC-Token header or token query",
+    "write": "X-SEC-Token header and application/json; same-origin browser requests"
+  },
+  "implemented": [
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "result": "SSH, active session, async operation, live pose metadata; stopped poses remain historical"
+    },
+    {
+      "method": "GET",
+      "path": "/api/navigation/display",
+      "result": "Canvas-only source-timed pose and raw scan; unavailable for stale/mismatched task evidence. Never authorizes or renews motion."
+    },
+    {
+      "method": "GET",
+      "path": "/api/maps"
+    },
+    {
+      "method": "GET",
+      "path": "/api/maps/{id}/resume-info",
+      "result": "Archive presence check; available means graph files exist. Real localization must pass and receive explicit confirmation before mapping."
+    },
+    {
+      "method": "GET",
+      "path": "/api/maps/{id}/grid"
+    },
+    {
+      "method": "GET",
+      "path": "/api/maps/{id}/download",
+      "result": "ZIP with map, metadata and current waypoint/route document"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/maps/{id}",
+      "body": {
+        "name": "地图名称"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/maps/{id}",
+      "body": {
+        "revision": 0
+      },
+      "result": "Moves this console archive, waypoints and route into data/deleted_maps; source recordings are untouched. Deleted IDs are excluded from startup import. Stale revisions and active sessions return 409."
+    },
+    {
+      "method": "GET",
+      "path": "/api/maps/{id}/waypoints"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/maps/{id}/waypoints",
+      "body": {
+        "revision": 0,
+        "waypoints": [
+          {
+            "id": "wp_1",
+            "name": "航点1",
+            "x": 1.0,
+            "y": 2.0,
+            "yaw": 0.0
+          }
+        ],
+        "route": {
+          "waypoint_ids": [
+            "wp_1"
+          ],
+          "loop": false
+        }
+      },
+      "notes": "Optimistic revision; finite coordinates; known free cell required. Clearance and reachability are NOT validated."
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan/start",
+      "body": {
+        "name": "新场景"
+      },
+      "result": "202 operation id; only the SEC sensing and mapping stack starts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan/stop-save",
+      "body": {},
+      "result": "202 operation id; freezes capture, exports and archives map"
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan/resume",
+      "body": {
+        "map_id": "id",
+        "name": "新版本",
+        "initial_pose": {
+          "frame": "map",
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "result": "202: rough map seed -> AMCL correction against immutable parent map. Only after explicit alignment confirmation load pose graph in mapping mode; no motion."
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan/resume/confirm",
+      "body": {
+        "session_id": "session id",
+        "generation": "latest snapshot.resume.generation"
+      },
+      "result": "202 async operation: requires fresh alignment, transitions localization to mapping. On save creates a child map with parent_map_id and empty waypoint document. No motion commands."
+    },
+    {
+      "method": "POST",
+      "path": "/api/localization/hint",
+      "body": {
+        "map_id": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/localization/start",
+      "body": {
+        "map_id": "id",
+        "initial_pose": {
+          "frame": "map",
+          "x": 0,
+          "y": 0,
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/localization/stop",
+      "body": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/navigation/plan",
+      "body": {
+        "map_id": "id",
+        "waypoint_id": "id",
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/navigation/start",
+      "body": {
+        "map_id": "id",
+        "plan_id": "preview id",
+        "revision": 1,
+        "speed_revision": 0,
+        "icp_apply": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/navigation/stop",
+      "body": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/navigation/heartbeat",
+      "body": {
+        "session_id": "id",
+        "run_id": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/robot/stand",
+      "body": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/navigation/settings",
+      "result": "Persistent speed settings with revision and allowed limits"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/navigation/settings",
+      "body": {
+        "revision": 0,
+        "linear_mps": 0.25,
+        "angular_rps": 0.5
+      },
+      "result": "Saved for next explicit start. 409 if moving, starting, verifying or revision stale. No motor command."
+    },
+    {
+      "method": "POST",
+      "path": "/api/maps/{id}/edit",
+      "body": {
+        "name": "人工清理版",
+        "base_grid_sha256": "source occupancy grid hash",
+        "waypoints_revision": 0,
+        "erase_runs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "fill_free_runs": [
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "result": "201 new map archive. Optional erase_runs changes occupied cells to free; optional fill_free_runs changes unknown/unclassified gray cells (<0 or 20..64) to free. At least one change is required; each run list must be ordered, nonoverlapping and bounded. Combined limit 250000 cells / 10000 runs. Source map, coordinates and waypoints preserved. Reports retain both edits and original cell values. Edited raster is for navigation, not pose-graph continuation."
+    },
+    {
+      "method": "POST",
+      "path": "/api/localization/icp",
+      "body": {},
+      "result": "Read-only stationary ICP preview. Active localization required; does not request stand or motion."
+    },
+    {
+      "method": "POST",
+      "path": "/api/patrol/plan",
+      "body": {
+        "map_id": "id",
+        "revision": 1
+      },
+      "result": "Validate saved ordered route (2..50 points); preview first leg only. Explicit /api/navigation/start with returned plan id starts the mission."
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan/resume/relocalize",
+      "body": {
+        "session_id": "session id",
+        "generation": "latest snapshot.resume.generation",
+        "initial_pose": {
+          "frame": "map",
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "result": "202: valid only before continuation confirmation. Reinitialize AMCL; old convergence and confirmation invalidated. Does not change odometry origin or parent map."
+    }
+  ],
+  "reserved_501_no_side_effects": [
+    {
+      "method": "POST",
+      "path": "/api/localization/initial-pose",
+      "body": {
+        "map_id": "id",
+        "x": 0,
+        "y": 0,
+        "yaw": 0
+      }
+    }
+  ],
+  "single_waypoint_navigation": {
+    "backend": "AMCL localization + Nav2 Foxy Navfn and DWB local avoidance + official SDK2",
+    "maximum_speed_mps": 0.8,
+    "xy_tolerance_m": 0.3,
+    "yaw_tolerance_rad": 0.17453292519943295,
+    "operator_start_required": true,
+    "browser_lease_seconds": 3,
+    "motor_command_deadman_seconds": 0.4,
+    "notes": "Stateful XY acceptance: enter 0.30m before allowing 0.40m settling window. Final yaw enters 10deg, settles within 12deg. Same-run bounded Nav2 retry; no automatic restart after cancellation.",
+    "maximum_yaw_rate_rps": 1.2,
+    "default_speed_mps": 0.25,
+    "default_yaw_rate_rps": 0.5,
+    "final_xy_tolerance_m": 0.4,
+    "final_yaw_tolerance_rad": 0.20943951023931956,
+    "arrival_verification": "Fresh settled samples for 0.6s; up to two heading corrections within 20s, subject to live obstacle, pose and lease checks.",
+    "footprint": {
+      "length_m": 0.7,
+      "width_m": 0.31,
+      "padding_m": 0.05
+    },
+    "safety_visualization": "navigation.safety: wall_time/frame/origin/resolution, row runs for blocked and occupied cells, footprint and selected local trajectory"
+  },
+  "localization_update": {
+    "revision": "feedback_20261011_1",
+    "backend": "AMCL",
+    "modes": [
+      "auto",
+      "manual"
+    ],
+    "navigation_only": true,
+    "robot_validation": "startup_passed; real navigation pending operator test",
+    "request": {
+      "localization_mode": "auto | manual",
+      "initial_pose": "null for auto; map x/y/yaw for manual"
+    },
+    "quality": "Fresh pose and particles, bounded covariance and particle spread, sustained map alignment; no automatic motion"
+  },
+  "diagnostics_update": {
+    "last_snapshot": "data/navigation_last_snapshot.json",
+    "audit": "data/diagnostics/navigation_audit.jsonl",
+    "planning_failure": "stage/message/goal/pose/planner_log",
+    "obstacles": "35/100-second window on /sec_nav/obstacles; cyan marks obstacles absent from static map"
+  },
+  "patrol": {
+    "intermediate_xy_m": 0.35,
+    "intermediate_yaw_ignored": true,
+    "last_yaw_required": true,
+    "loop": "Saved route loop flag; last heading is checked at the end of each lap",
+    "failure_policy": "Stop entire mission; never silently skip a failed point",
+    "operator_start_required": true,
+    "stop": "/api/navigation/stop",
+    "heartbeat": "Same run_id across all legs; existing deadman remains active"
+  }
+}

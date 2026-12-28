@@ -1,0 +1,13 @@
+.runtime-log-panel[hidden]{display:none!important}
+.runtime-log-panel{position:fixed;z-index:90;bottom:20px;right:20px;width:min(1120px,calc(100vw - 40px));height:min(660px,76vh);background:#fff;border:1px solid #d8e2e5;border-radius:16px;box-shadow:0 14px 70px #102c3540;display:flex;flex-direction:column;padding:20px;gap:12px;color:#18333b}
+.runtime-log-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:grab;touch-action:none;user-select:none}
+.runtime-log-heading h2::after{content:' ⠿ 拖动移动';font-size:12px;font-weight:400;color:#70858e;margin-left:10px}
+.runtime-log-panel.is-dragging .runtime-log-heading{cursor:grabbing}
+.runtime-log-heading:focus-visible{outline:2px solid #178b83;outline-offset:4px;border-radius:5px}
+.runtime-log-heading h2{margin:0;font-size:19px}.runtime-log-heading p{margin:5px 0 0;font-size:12px;color:#627780}
+.runtime-log-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.runtime-log-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;min-width:150px;flex:1}
+.runtime-log-tools select{width:100%;min-width:0;padding:8px;border:1px solid #cad8dd;border-radius:7px;background:white;color:#18333b}
+.runtime-log-panel pre{flex:1;min-height:100px;margin:0;padding:16px;background:#11212b;color:#d6e6ee;border-radius:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 Consolas,monospace;user-select:text}
+.runtime-log-footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12px}.runtime-log-footer label{display:flex;align-items:center;gap:5px}.runtime-log-footer p{margin:0;color:#61757f;flex:1}.runtime-log-footer input{width:auto}
+@media(max-width:650px){.runtime-log-panel{right:8px;bottom:8px;width:calc(100vw - 16px);padding:12px}.runtime-log-tools label{min-width:130px}.runtime-log-tools{max-height:170px;overflow:auto}}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航点观察 · 照片档案</title><style>
+:root{--ink:#183d35;--muted:#647b73;--line:#dbe6df;--accent:#176b55;--bg:#f3f6f3;--danger:#ae3d32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+button,input,select{font:inherit}button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:#eaf3ed}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #77b8a0;outline-offset:3px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}a{color:var(--accent);text-decoration:none}.primary{background:var(--accent);color:white}.danger{color:var(--danger);border-color:#e6c5c0}.muted,small{color:var(--muted)}[hidden]{display:none!important}
+.topbar{background:white;border-bottom:1px solid var(--line)}.topbar>div{max-width:1320px;margin:auto;padding:18px 28px;display:flex;justify-content:space-between;gap:20px;align-items:center}.brand{font-size:17px;font-weight:650}.brand small{font-size:11px;display:block;font-weight:400}.topbar nav{display:flex;align-items:center;gap:22px}
+main{max-width:1320px;margin:auto;padding:30px 28px 64px}h1{font-size:29px;line-height:1.2;margin:0 0 10px}h2{font-size:17px;margin:0}p{margin:5px 0}.intro{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:10px}.toggle{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:white;padding:14px 18px;border-radius:10px}.toggle small{display:block;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}.stat{background:white;padding:16px 22px}.stat small{display:block;font-size:11px}.stat strong{display:block;font-size:23px;margin-top:5px}.stat .text-value{font-size:16px;padding-top:5px}
+.notice{background:#fff9ea;border:1px solid #ead7ab;color:#80622f;padding:12px 16px;border-radius:8px;margin-bottom:12px}.live{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:10px;background:#eaf2ec;padding:15px 18px;margin-bottom:30px}.dot{width:9px;height:9px;border-radius:50%;background:#94a79d}.live.running .dot{background:#218363;box-shadow:0 0 0 5px #d4e7da}.live p{font-size:12px;color:var(--muted)}.progress{margin-left:auto;font-size:12px;white-space:nowrap}
+.library-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.library-head p{font-size:12px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 12px;color:var(--ink)}.filters input{width:210px}
+.selection-bar{position:sticky;top:0;z-index:4;background:#fbfdfb;border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:20px;box-shadow:0 2px 9px #183d3506}.selection-bar button{font-size:12px;padding:7px 11px}.selection-bar .count{margin-right:auto;font-size:12px}.selection-bar.selected{border-color:#80b69a;background:#eef6f0}
+.task-heading{display:flex;align-items:center;gap:12px;margin:23px 0 10px;font-size:12px;color:var(--muted)}.task-heading:after{content:"";height:1px;background:var(--line);flex:1}.record{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:12px;overflow:hidden}.record.selected{border-color:#4a997a;box-shadow:0 0 0 1px #4a997a}.record-head{display:flex;gap:13px;align-items:center;padding:17px 19px}.select-record{display:flex;align-items:center;padding:5px}.record-title{flex:1;min-width:0}.record-title h2{display:inline;font-size:16px}.meta{font-size:11px;color:var(--muted);margin-top:4px}.badge{display:inline-block;border-radius:20px;padding:3px 8px;background:#edf3ef;color:#5d7c6e;font-size:10px;margin-left:10px}.badge.warn{background:#fff1dc;color:#8a672b}.record-head>button{font-size:12px;padding:7px 12px}.record-body{border-top:1px solid #edf1ed}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px}.photo{margin:0;position:relative;border:1px solid var(--line);border-radius:9px;overflow:hidden}.photo.selected{border-color:#2c8a67;box-shadow:0 0 0 1px #2c8a67}.photo>a{display:block;aspect-ratio:16/9;background:#e7eee8}.photo img{display:block;width:100%;height:100%;object-fit:cover}.angle{position:absolute;top:9px;left:9px;background:#214638db;color:white;border-radius:5px;padding:3px 8px;font-size:11px;pointer-events:none}.select-photo{position:absolute;top:8px;right:8px;background:white;padding:5px;display:flex;border-radius:5px}.select-photo input{margin:0}.photo figcaption{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:11px;color:var(--muted)}.photo figcaption button{font-size:11px;padding:4px 8px;border:0}
+.record-tools{display:flex;gap:8px;align-items:center;padding:0 18px 15px;flex-wrap:wrap}.record-tools button{font-size:12px;padding:7px 10px}.record-tools .selection-count{margin-right:auto;font-size:12px;color:var(--muted)}.record-tools .delete-record{margin-left:auto}.description{margin:0 18px 16px;padding:12px 15px;background:#f3f7f2;border-left:3px solid #8ab394;font-size:13px}.detail-line{font-size:12px;margin:8px 18px 15px;color:var(--muted)}.error-text{color:#a44b3e}.placeholder{padding:23px 18px;color:var(--muted);font-size:12px}.empty{padding:50px 20px;text-align:center;border:1px dashed #bdcec2;border-radius:10px;color:var(--muted)}.empty strong{display:block;font-size:17px;margin-bottom:6px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:24px;font-size:12px}.footnote{font-size:11px;color:var(--muted);margin-top:27px;text-align:center}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#234337;color:white;padding:12px 20px;border-radius:9px;box-shadow:0 8px 30px #0002;max-width:90vw;z-index:30}.toast.error{background:#a4493d}dialog{width:min(500px,94vw);border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink);box-shadow:0 20px 80px #0003}dialog::backdrop{background:#18362c66}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.dialog-head button{border:0;padding:3px 8px;font-size:20px}.dialog-body,form{padding:20px 22px}.dialog-body ul{max-height:190px;overflow:auto;padding-left:20px}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.confirm-danger{background:var(--danger);border-color:var(--danger);color:white}.hint{font-size:12px;color:var(--muted)}form label{display:block;margin:14px 0 6px;font-size:12px;font-weight:600}form input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}form .primary{width:100%;margin-top:18px}#configMessage{color:var(--danger);font-size:12px;margin-top:9px}#batchResult{white-space:pre-line}
+@media(max-width:850px){.intro,.library-head{align-items:flex-start;flex-direction:column}.toggle{width:100%;justify-content:space-between}.filters{width:100%}.filters input{flex:1;min-width:140px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.stat{padding:13px 17px}.selection-bar{flex-wrap:wrap}.selection-bar .count{width:100%}.progress{display:none}}
+@media(max-width:550px){main{padding:24px 14px}.topbar>div{padding:14px}.topbar nav{gap:10px}.brand small{display:none}.gallery{grid-template-columns:1fr}.record-head{padding:14px 9px;gap:5px}.record-title h2{font-size:14px}.badge{margin-left:5px}.filters button{padding:8px}.record-tools .delete-record{margin-left:0}h1{font-size:25px}}
+</style></head><body>
+<header class="topbar"><div><div class="brand">航点观察<small>Go2 · 环境照片与解说档案</small></div><nav><a id="back">返回导航控制台</a><button id="openConfig">Qwen 设置</button></nav></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">OBSERVATION LIBRARY</div><h1>航点环境观察</h1><p class="muted">按拍摄时间整理每次观察，查看照片与环境解说。</p></div><label class="toggle"><div><strong>到点环拍与解说</strong><small>单点 / 巡航 · 下次启动导航生效</small></div><input id="enabled" type="checkbox" role="switch" aria-label="开启到点环拍与解说"></label></div>
+<div class="stats"><div class="stat"><small>全部观察记录</small><strong id="statRuns">—</strong></div><div class="stat"><small>已保存照片</small><strong id="statPhotos">—</strong></div><div class="stat"><small>每站采集</small><strong id="statShots" class="text-value">3 张 / 120°</strong></div><div class="stat"><small>Qwen 接口</small><strong id="statKey" class="text-value">读取中</strong></div></div>
+<div id="runtime" class="notice" hidden role="status"></div>
+<section id="live" class="live"><span class="dot"></span><div><strong id="current">正在连接观察服务…</strong><p id="currentDetail">照片按方向分别保存，未拼接为全景。</p></div><span id="progress" class="progress">等待任务</span></section>
+<div class="library-head"><div><h2>照片档案</h2><p id="librarySummary">按拍摄时间从新到旧排列</p></div><div class="filters"><input id="search" placeholder="搜索航点或任务编号" aria-label="搜索航点或任务编号"><select id="filter" aria-label="筛选记录"><option value="all">全部记录</option><option value="photos">包含照片</option><option value="incomplete">中断 / 未完成</option><option value="empty">没有照片</option></select><button id="refresh">刷新</button></div></div>
+<div id="selectionBar" class="selection-bar"><span id="selectionCount" class="count">未选择记录</span><button id="selectPage">选择本页</button><button id="clearSelection" disabled>取消选择</button><button id="deleteSelectedRecords" class="danger" disabled>删除选中记录</button></div>
+<div id="batchResult" class="notice" hidden role="status"></div><section id="results" aria-label="照片与观察记录"><div class="empty"><strong>正在读取照片档案</strong>已有记录会按拍摄时间显示。</div></section>
+<div class="pagination"><button id="previousPage" disabled>上一页</button><span id="pageLabel">第 1 页</span><button id="nextPage" disabled>下一页</button></div>
+<p class="footnote">删除照片会清除原环境分析；删除记录会同时移除该记录、全部照片和解说。均为永久删除，不进回收站、不留照片备份。</p>
+</main>
+<dialog id="deleteDialog" aria-labelledby="deleteTitle"><div class="dialog-head"><h2 id="deleteTitle">确认永久删除</h2><button id="closeDelete" aria-label="取消删除">×</button></div><div class="dialog-body"><p id="deleteSummary"></p><ul id="deleteNames"></ul><p id="deleteWarning" class="hint"></p><div class="dialog-actions"><button id="cancelDelete">取消</button><button id="confirmDelete" class="confirm-danger">永久删除</button></div></div></dialog>
+<dialog id="configDialog" aria-labelledby="configTitle"><div class="dialog-head"><h2 id="configTitle">Qwen 接口设置</h2><button id="closeConfig" aria-label="关闭接口设置">×</button></div><form id="configForm"><p id="credentialState" class="muted">正在读取配置…</p><label for="model">模型名称</label><input id="model" value="qwen3.8-flash" maxlength="64" required><label for="key">API Key</label><input id="key" type="password" autocomplete="off" placeholder="已保存密钥不回显；留空保持原值"><p class="hint">照片发送至已配置的接口。密钥不会写入照片或日志。</p><button id="save" class="primary" type="submit">保存接口配置</button><div id="configMessage" role="status"></div></form></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const token = new URL(location.href).searchParams.get('token') || '';
+  const back = new URL(location.href); back.port = '8902'; back.pathname = '/'; $('back').href = back.href;
+  const labels = {capturing:'采集中', analyzing:'分析中', completed:'已完成', partial:'部分完成', failed:'失败', interrupted:'已中断', photos_deleted:'照片已删除'};
+  const selectedRecords = new Set(), selectedPhotos = new Map(), expanded = new Set();
+  let data = null, library = null, busy = false, refreshing = false, loaded = false;
+  let page = 1, revision = 0, signature = '', initialized = false, pending = null, toastTimer, searchTimer;
+  function el(tag, text = '', cls = '') { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; }
+  function button(text, action, cls = '') { const b = el('button', text, cls); b.type = 'button'; b.onclick = action; return b; }
+  const name = r => r.waypoint?.name || '未命名航点';
+  const photos = r => r.photos || [];
+  const date = stamp => stamp ? new Date(stamp * 1000).toLocaleString('zh-CN', {hour12:false}) : '时间未知';
+  function locked(r) { return busy || (data?.busy_ids || []).includes(r.id) || (library?.busy_ids || []).includes(r.id) || (data?.active && data.observation?.id === r.id && !['done','cancelled'].includes(data.observation.phase)); }
+  function chosen(r) { if (!selectedPhotos.has(r.id)) selectedPhotos.set(r.id, new Set()); return selectedPhotos.get(r.id); }
+  async function api(path, body) {
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(path, {method:body === undefined ? 'GET' : 'POST', headers:{'X-SEC-Token':token,'Content-Type':'application/json'}, body:body === undefined ? undefined : JSON.stringify(body), signal:controller.signal, cache:'no-store'});
+      const result = await response.json(); if (!response.ok) throw Error(result.error || '请求失败'); return result;
+    } finally { clearTimeout(timer); }
+  }
+  function notify(text, error = false) { clearTimeout(toastTimer); $('toast').textContent = text; $('toast').className = 'toast' + (error ? ' error' : ''); $('toast').hidden = false; toastTimer = setTimeout(() => $('toast').hidden = true, error ? 8000 : 4000); }
+  function selectionUI() {
+    if (!library) return;
+    const items = library.items.filter(r => selectedRecords.has(r.id));
+    $('selectionCount').textContent = items.length ? `已选 ${items.length} 条记录 · 共 ${items.reduce((s,r) => s + photos(r).length,0)} 张照片` : '未选择记录 · 可批量删除整条观察';
+    $('selectionBar').classList.toggle('selected', items.length > 0);
+    $('clearSelection').disabled = busy || !items.length;
+    $('selectPage').disabled = busy || !library.items.some(r => !locked(r));
+    $('deleteSelectedRecords').disabled = busy || !items.length || items.some(locked);
+    for (const r of library.items) {
+      const card = document.getElementById('record-' + r.id); if (!card) continue;
+      const set = chosen(r), lock = locked(r);
+      card.classList.toggle('selected', selectedRecords.has(r.id));
+      card.querySelector('.record-check').checked = selectedRecords.has(r.id);
+      card.querySelector('.record-check').disabled = lock;
+      card.querySelectorAll('[data-mutation]').forEach(b => b.disabled = lock);
+      const remove = card.querySelector('.delete-photos');
+      if (remove) { remove.disabled = lock || !set.size; remove.textContent = `删除所选照片${set.size ? ' (' + set.size + ')' : ''}`; }
+      const count = card.querySelector('.selection-count'); if (count) count.textContent = `已选 ${set.size} / ${photos(r).length} 张`;
+      card.querySelectorAll('.photo').forEach(fig => { const box = fig.querySelector('input'); box.checked = set.has(fig.dataset.file); box.disabled = lock; fig.classList.toggle('selected', box.checked); });
+    }
+  }
+  function askDelete(kind, items) {
+    if (busy || !items.length || items.some(item => locked(item.record))) return;
+    pending = {kind, items:items.map(i => ({id:i.record.id, title:name(i.record), files:[...(i.files || [])], count:kind === 'records' ? photos(i.record).length : i.files.length}))};
+    const count = pending.items.reduce((s,i) => s + i.count,0);
+    $('deleteTitle').textContent = kind === 'records' ? '删除观察记录' : '删除照片';
+    $('deleteSummary').textContent = kind === 'records' ? `将永久删除 ${items.length} 条记录及其中的 ${count} 张照片。` : `将永久删除 ${count} 张照片，保留观察记录。`;
+    $('deleteNames').replaceChildren(...pending.items.map(i => el('li', `${i.title} · ${i.count} 张照片`)));
+    $('deleteWarning').textContent = kind === 'records' ? '该记录的照片、环境描述和播报文本也会移除，不留备份，无法恢复。' : '原照片文件会删除，相关环境分析会清除；其余照片保留。不留备份，无法恢复。';
+    $('deleteDialog').showModal(); $('cancelDelete').focus();
+  }
+  function cancelDelete() { if (!busy) { pending = null; $('deleteDialog').close(); } }
+  async function executeDelete() {
+    if (busy || !pending) return;
+    const request = pending; pending = null; busy = true; revision++;
+    $('deleteDialog').close(); $('batchResult').hidden = true; selectionUI(); setControls();
+    try {
+      const endpoint = request.kind === 'records' ? '/api/records/delete' : '/api/photos/delete-batch';
+      const payload = request.kind === 'records' ? {ids:request.items.map(i => i.id)} : {items:request.items.map(i => ({id:i.id, files:i.files}))};
+      const result = await api(endpoint, {...payload, permanent:true});
+      for (const item of result.deleted) { selectedRecords.delete(item.id); selectedPhotos.delete(item.id); }
+      if (result.failed.length) {
+        $('batchResult').hidden = false;
+        $('batchResult').textContent = `已处理 ${result.deleted.length} 组；${result.failed.length} 组未删除：\n` + result.failed.map(f => (request.items.find(i => i.id === f.id)?.title || f.id) + '：' + f.error).join('\n');
+      }
+      notify(result.failed.length ? '部分记录未删除，原因见列表上方。' : request.kind === 'records' ? `已永久删除 ${result.deleted.length} 条记录及照片` : '所选照片已永久删除', !!result.failed.length);
+    } catch (e) { notify('删除结果尚未确认，正在刷新核对：' + e.message, true); }
+    finally { busy = false; signature = ''; await refresh(); selectionUI(); setControls(); }
+  }
+  function render() {
+    if (!library) return;
+    const sig = JSON.stringify([library.items, data?.busy_ids, library.busy_ids, data?.active, data?.observation?.id, data?.observation?.phase]);
+    if (sig === signature) { selectionUI(); return; }
+    signature = sig;
+    const current = new Set(library.items.map(r => r.id));
+    for (const id of selectedRecords) if (!current.has(id)) selectedRecords.delete(id);
+    for (const id of selectedPhotos.keys()) if (!current.has(id)) selectedPhotos.delete(id);
+    if (!initialized && library.items.length) { expanded.add(library.items[0].id); initialized = true; }
+    const nodes = []; let lastTask = null;
+    for (const r of library.items) {
+      const set = chosen(r); for (const f of set) if (!photos(r).some(p => p.file === f)) set.delete(f);
+      const task = (r.session_id || '') + '/' + (r.run_id || r.id);
+      if (task !== lastTask) {
+        const day = r.started_at ? new Date(r.started_at * 1000).toLocaleDateString('zh-CN') : '历史记录';
+        nodes.push(el('div', day + ' · 任务 ' + (r.run_id || r.id).slice(-8), 'task-heading')); lastTask = task;
+      }
+      const card = el('article', '', 'record'); card.id = 'record-' + r.id;
+      const head = el('header', '', 'record-head'), select = el('label', '', 'select-record'), check = el('input');
+      check.type = 'checkbox'; check.className = 'record-check'; check.setAttribute('aria-label', '选择整条记录：' + name(r));
+      check.onchange = () => { check.checked ? selectedRecords.add(r.id) : selectedRecords.delete(r.id); selectionUI(); }; select.append(check);
+      const title = el('div', '', 'record-title'); title.append(el('h2', name(r)), el('span', labels[r.status] || r.status, 'badge' + (['failed','interrupted','partial'].includes(r.status) ? ' warn' : '')));
+      title.append(el('div', `${date(r.started_at)} · ${photos(r).length}/${r.planned_shots || 3} 张${r.lap > 1 ? ' · 第 ' + r.lap + ' 轮' : ''}`, 'meta'));
+      const content = el('div', '', 'record-body'), toggle = button('', () => { content.hidden = !content.hidden; content.hidden ? expanded.delete(r.id) : expanded.add(r.id); toggle.textContent = content.hidden ? '展开查看' : '收起'; toggle.setAttribute('aria-expanded', String(!content.hidden)); if (!content.hidden) loadImages(content); });
+      content.hidden = !expanded.has(r.id); toggle.textContent = content.hidden ? '展开查看' : '收起'; toggle.setAttribute('aria-expanded', String(!content.hidden));
+      head.append(select, title, toggle); card.append(head, content);
+      const gallery = el('div', '', 'gallery');
+      for (const p of photos(r)) {
+        const fig = el('figure', '', 'photo'); fig.dataset.file = p.file;
+        const url = '/photo/' + encodeURIComponent(r.id) + '/' + encodeURIComponent(p.file) + '?token=' + encodeURIComponent(token);
+        const link = el('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.setAttribute('aria-label', `查看 ${name(r)} ${p.angle_deg}° 照片`);
+        const img = el('img'); img.dataset.src = url; img.alt = `${name(r)} · ${p.angle_deg}°`; img.loading = 'lazy'; link.append(img);
+        const label = el('label', '', 'select-photo'), checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.setAttribute('aria-label', `选择 ${p.angle_deg}° 照片`);
+        checkbox.onchange = () => { checkbox.checked ? set.add(p.file) : set.delete(p.file); selectionUI(); }; label.append(checkbox);
+        const caption = el('figcaption'), del = button('删除', () => askDelete('photos', [{record:r, files:[p.file]}]), 'danger'); del.dataset.mutation = '';
+        caption.append(el('span', `方向 ${(p.index ?? 0) + 1} · ${p.resolution || '相机照片'}`), del);
+        fig.append(link, el('span', `${p.angle_deg}°`, 'angle'), label, caption); gallery.append(fig);
+      }
+      if (photos(r).length) content.append(gallery); else content.append(el('div', '本次观察没有照片，可删除整条记录以清理档案。', 'placeholder'));
+      const tools = el('div', '', 'record-tools');
+      if (photos(r).length) {
+        const all = button('全选照片', () => { const fill = set.size !== photos(r).length; set.clear(); if (fill) photos(r).forEach(p => set.add(p.file)); selectionUI(); }); all.dataset.mutation = '';
+        const del = button('删除所选照片', () => askDelete('photos', [{record:r, files:[...set]}]), 'danger delete-photos'); del.dataset.mutation = '';
+        tools.append(all, del, el('span', '', 'selection-count'));
+      }
+      const removeRecord = button('删除整条记录', () => askDelete('records', [{record:r}]), 'danger delete-record'); removeRecord.dataset.mutation = ''; tools.append(removeRecord); content.append(tools);
+      if (r.description) content.append(el('p', r.description, 'description'));
+      if (r.speech?.text) content.append(el('p', '播报：' + r.speech.text, 'detail-line'));
+      if (r.error) content.append(el('p', r.error, 'detail-line error-text'));
+      for (const warning of r.warnings || []) content.append(el('p', warning, 'detail-line'));
+      if (r.analysis_invalidated) content.append(el('p', '照片已变更，原环境分析已清除。', 'detail-line'));
+      if (locked(r)) content.append(el('p', '当前任务正在使用本组记录，暂不可删除。', 'detail-line'));
+      if (!content.hidden) loadImages(content); nodes.push(card);
+    }
+    if (!nodes.length) { const empty = el('div', '', 'empty'); empty.append(el('strong', '没有符合条件的记录'), el('span', library.total_records ? '调整搜索或筛选条件。' : '开启环拍后，在导航控制台启动任务。')); nodes.push(empty); }
+    $('results').replaceChildren(...nodes); selectionUI();
+  }
+  function loadImages(element) { element.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; delete img.dataset.src; }); }
+  function setControls() { for (const id of ['search','filter','refresh','enabled']) $(id).disabled = busy; $('previousPage').disabled = busy || !library || page <= 1; $('nextPage').disabled = busy || !library || page >= library.pages; }
+  function statusUI() {
+    $('enabled').checked = data.settings.enabled;
+    if (!loaded) { $('model').value = data.model; loaded = true; }
+    const shots = data.settings.shots || 3;
+    $('statShots').textContent = `${shots} 张 / ${Math.round(360 / shots)}°`;
+    $('statKey').textContent = data.key_configured ? '密钥已配置' : '尚未配置';
+    $('credentialState').textContent = data.key_configured ? '已有密钥，留空保持原值。' : '填写 API Key 后可进行环境解说。';
+    const notices = [];
+    if (data.localization_active && !data.runtime_supported) notices.push('机器人尚未加载环视更新，请结束定位后重新启动。');
+    if (!data.key_configured) notices.push('尚未配置 Qwen API Key。'); if (data.error) notices.push(data.error);
+    $('runtime').hidden = !notices.length; $('runtime').textContent = notices.join(' ');
+    const o = data.observation || {}, active = data.active && o.id && !['done','cancelled'].includes(o.phase);
+    $('live').classList.toggle('running', !!active);
+    $('current').textContent = active ? `${o.goal?.name || '当前航点'} · ` + ({settling:'正在停稳',turning:'环视转向',capture:'保存照片',restore:'恢复朝向',analyze:'分析环境与播报'}[o.phase] || o.phase) : '当前没有正在执行的观察任务';
+    $('currentDetail').textContent = active ? '拍照前停稳，遥控接管和实时雷达保护保持有效。' : '可展开记录查看照片，或选择多条记录批量整理。';
+    $('progress').textContent = active ? `已拍 ${o.captured || 0} / ${o.total || shots} 张` : `每站 ${shots} 个方向`;
+  }
+  async function refresh() {
+    if (busy || refreshing || document.hidden) return;
+    refreshing = true; const ticket = revision;
+    try {
+      const params = new URLSearchParams({page:String(page), page_size:'12', q:$('search').value.trim(), status:$('filter').value});
+      const results = await Promise.allSettled([api('/api/status'), api('/api/records?' + params)]);
+      if (ticket !== revision || busy) return;
+      if (results[0].status === 'fulfilled') { data = results[0].value; statusUI(); }
+      else { $('current').textContent = '观察服务状态暂不可用'; $('currentDetail').textContent = results[0].reason.message; }
+      if (results[1].status !== 'fulfilled') throw results[1].reason;
+      library = results[1].value; page = library.page;
+      $('statRuns').textContent = library.total_records; $('statPhotos').textContent = library.total_photos;
+      $('librarySummary').textContent = `共 ${library.total} 条符合条件的记录 · 按拍摄时间排序`;
+      $('pageLabel').textContent = `第 ${page} / ${library.pages} 页`; render(); setControls();
+    } catch (e) { $('librarySummary').textContent = '档案刷新失败，保留现有内容：' + e.message; }
+    finally { refreshing = false; if (ticket !== revision && !busy) refresh(); }
+  }
+  function changePage(value) { if (busy) return; page = value; selectedRecords.clear(); selectedPhotos.clear(); revision++; signature = ''; refresh(); }
+  $('previousPage').onclick = () => changePage(page - 1); $('nextPage').onclick = () => changePage(page + 1);
+  $('search').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => changePage(1), 250); };
+  $('filter').onchange = () => changePage(1); $('refresh').onclick = () => { revision++; refresh(); };
+  $('selectPage').onclick = () => { library?.items.filter(r => !locked(r)).forEach(r => selectedRecords.add(r.id)); selectionUI(); };
+  $('clearSelection').onclick = () => { selectedRecords.clear(); selectionUI(); };
+  $('deleteSelectedRecords').onclick = () => askDelete('records', library.items.filter(r => selectedRecords.has(r.id)).map(record => ({record})));
+  $('confirmDelete').onclick = executeDelete; $('cancelDelete').onclick = cancelDelete; $('closeDelete').onclick = cancelDelete;
+  $('deleteDialog').addEventListener('cancel', () => { pending = null; });
+  $('enabled').onchange = async () => { if (busy) return; busy = true; setControls(); try { await api('/api/settings', {enabled:$('enabled').checked}); notify('已保存，下次启动导航生效'); } catch (e) { notify(e.message, true); } finally { busy = false; refresh(); setControls(); } };
+  $('openConfig').onclick = () => $('configDialog').showModal(); $('closeConfig').onclick = () => $('configDialog').close();
+  $('configForm').onsubmit = async event => { event.preventDefault(); if (busy) return; busy = true; $('save').disabled = true; try { await api('/api/vlm', {model:$('model').value.trim(), api_key:$('key').value.trim()}); $('key').value = ''; $('configMessage').textContent = ''; $('configDialog').close(); notify('接口配置已保存'); } catch (e) { $('configMessage').textContent = e.message; } finally { busy = false; $('save').disabled = false; refresh(); } };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh(); setInterval(refresh, 3000);
+})();
+
+</script></body></html>

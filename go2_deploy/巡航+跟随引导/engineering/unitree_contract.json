@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "contract_id": "sec-unitree-interfaces-v1",
+  "purpose": "Read-only evidence and adapter boundaries; never a motion readiness gate",
+  "observed_profile": {
+    "id": "go2-edu-observed-20261026",
+    "evidence_date_client": "2026-10-26",
+    "sdk_distribution": "unitree-sdk2py",
+    "sdk_version": "1.0.1",
+    "robot_firmware": null,
+    "lidar_model": null,
+    "services": {
+      "sport": {"client_api": "1.0.0.1", "server_api": "1.0.0.1"},
+      "robot_state": {"client_api": "1.0.0.1", "server_api": "1.0.0.2"},
+      "motion_switcher": {"client_api": "1.0.0.1", "server_api": "1.0.0.1"},
+      "obstacles_avoid": {"client_api": "1.0.0.2", "server_api": "1.0.0.2"}
+    },
+    "observed_missing_python_methods": {
+      "sport": ["TrajectoryFollow", "MoveToPos"],
+      "motion_switcher": ["GetSilent", "SetSilent"]
+    },
+    "limits": [
+      "The recorded API pairs describe successful read-only queries on one installed system, not universal firmware compatibility.",
+      "The robot_state client/server version difference was observed with a successful ServiceList; it is not an automatic failure.",
+      "Matching version strings do not establish motion safety, camera stream availability, UWB data validity or SLAM hardware support.",
+      "Robot wall time differed from the auditing computer; compare durations within one host only."
+    ]
+  },
+  "transport": {
+    "sdk_dds_domain": 0,
+    "network_interface": "explicit CLI argument; never inferred",
+    "sdk_ros_environment": "Run in the existing isolated SDK environment; do not alter global library paths or upgrade dependencies.",
+    "rpc_timeout_s_default": 1.5,
+    "probe_total_timeout_s_default": 20.0
+  },
+  "calls": {
+    "GetApiVersion": {"wire_operation": false, "result": "nonempty version string"},
+    "GetServerApiVersion": {"wire_operation": "read-only RPC", "result": "(integer code, version string); zero means query success"},
+    "ServiceList": {"wire_operation": "read-only RPC", "result": "(integer code, list); status 0 running, 1 stopped; preserve other status values as unknown"},
+    "CheckMode": {"wire_operation": "read-only RPC", "result": "(integer code, object); mode names are observations, not physical safety evidence"},
+    "SwitchGet": {"wire_operation": "read-only RPC", "result": "(integer code, boolean); enabled is not proof that this control path avoids every obstacle"},
+    "SportClient.Move": {"wire_operation": "_CallNoReply in observed SDK", "result": "integer transport return code; not an execution acknowledgement or physical completion", "probe_invokes": false},
+    "SportClient.StopMove": {"wire_operation": "RPC in observed SDK", "result": "integer return code; not proof of physical stop", "probe_invokes": false},
+    "SportClient.StandUp": {"wire_operation": "RPC in observed SDK", "result": "integer return code; not proof of physical standing", "probe_invokes": false}
+  },
+  "ownership": {
+    "actuator": "sec_slam2d/nav_gate.py remains the sole motion owner",
+    "motion_lease": "Existing SEC browser lease, boot identity and timeout logic stay separate from SDK lease",
+    "probe_sdk_lease": false,
+    "probe_setters_or_motion": false,
+    "automatic_fallback_or_service_switch": false
+  },
+  "evidence_levels": ["documented", "python_method_present", "read_only_query_success", "installed", "running", "physical_validation"],
+  "evidence_rule": "Record each level separately; an earlier level does not imply a later level. Unknown remains unknown."
+}
