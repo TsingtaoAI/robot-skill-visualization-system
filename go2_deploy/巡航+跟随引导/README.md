@@ -8,7 +8,7 @@
 
 ![TsingtaoAI Go2 机器狗技能可视化演示平台](docs/media/go2-simulation-cover.png)
 
-- [观看 Go2 机器狗技能仿真演示视频](https://github.com/TsingtaoAI/go2/releases/download/go2-studio-media-v1/go2-studio-demo.mp4)
+- [观看 Go2 机器狗技能仿真演示视频](https://github.com/TsingtaoAI/go2/releases/download/go2-studio-media-v1.0.0/go2-studio-demo.mp4)
 - [阅读 Go2 机器狗技能仿真简介](docs/media/go2-simulation-overview.pdf)
 - [访问 Go2 仿真平台](https://go2.tsingtaoai.com)
 
