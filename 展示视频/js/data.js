@@ -46,6 +46,18 @@ const FULL_DEMOS = [
     note: "仿真与真机的整套动作。",
     clips: [{ title: "整套动作（仿真+真机）", tag: "仿真 / 真机", src: "整套动作（仿真+真机）.mp4" }],
   },
+  {
+    id: "go2-features",
+    name: "GO2 功能演示",
+    note: "定点巡航工作台与真机巡航、跟随、引导和语音交互演示。",
+    clips: [
+      { title: "定点巡航工作台", tag: "工作台", src: "GO2功能演示/定点巡航工作台.mp4", preload: "none" },
+      { title: "定点巡航实拍", tag: "真机", src: "GO2功能演示/定点巡航实拍.mp4", preload: "none" },
+      { title: "跟随功能实拍", tag: "真机", src: "GO2功能演示/跟随功能实拍.mp4", preload: "none" },
+      { title: "引导功能实拍", tag: "真机", src: "GO2功能演示/引导功能实拍.mp4", preload: "none" },
+      { title: "语音交互实拍", tag: "真机", src: "GO2功能演示/语音交互实拍.mp4", preload: "none" },
+    ],
+  },
 ];
 
 const PAGE_ORDER = [

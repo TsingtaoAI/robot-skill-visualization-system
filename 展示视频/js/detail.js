@@ -39,7 +39,7 @@ function renderClip(clip) {
     const video = document.createElement("video");
     video.controls = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = clip.preload ?? "metadata";
     video.src = clip.src;
     video.addEventListener("error", () => {
       player.replaceChildren();
